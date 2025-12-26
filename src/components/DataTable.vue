@@ -5,6 +5,7 @@ import Column from 'primevue/column';
 import Menu from 'primevue/menu';
 import { ref, computed } from 'vue';
 
+//TODO: mover interface Patient a archivo separado (averiguar donde)
 export interface Patient {
   apellido: string;
   nombre: string;
@@ -26,6 +27,10 @@ const props = defineProps<{
     sortable?: boolean;
   }[];
   options?: TableAction<T>[];
+
+  paginator?: boolean;
+  rows?: number;
+  rowsPerPageOptions?: number[];
 }>();
 
 const menu = ref();
@@ -53,7 +58,8 @@ const menuModel = computed(() =>
   <DataTable
     :value="items"
     paginator
-    :rows="columns.length"
+    :rows="rows ?? 10"
+    :rowsPerPageOptions="rowsPerPageOptions ?? [10, 20, 50]"
     tableStyle="min-width: 50rem"
   >
     <Column
