@@ -1,0 +1,41 @@
+<template>
+  <div class="page">
+    <h2>Playground</h2>
+
+    <Button label="Nuevo plan" icon="pi pi-plus" @click="open = true" />
+
+    <NewPlanModal v-model="open" @saved="onSaved" />
+
+    <pre class="debug">{{ lastSaved }}</pre>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from "vue";
+import Button from "primevue/button";
+import NewPlanModal from "@/components/plans/newPlanModal.vue";
+import type { PlanFormValues } from "@/schemas/planFormSchema";
+
+const open = ref(false);
+const lastSaved = ref<PlanFormValues | null>(null);
+
+function onSaved(vals: PlanFormValues) {
+  lastSaved.value = vals;
+  console.log("PLAN GUARDADO:", vals);
+}
+</script>
+
+<style scoped>
+.page {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.debug {
+  background: #0b1020;
+  color: #e6e6e6;
+  padding: 12px;
+  border-radius: 12px;
+  overflow: auto;
+}
+</style>
