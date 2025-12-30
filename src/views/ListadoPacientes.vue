@@ -1,117 +1,22 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import DataTable, {
-  type Patient,
-  type TableAction,
-} from '../components/DataTable.vue';
+import { ref, onMounted } from 'vue';
+import DataTable from '../components/DataTable.vue';
+import type { Patient } from '@/modules/patients/patient.types';
+import type { TableAction } from '@/types/datatable.types';
+import Button from 'primevue/button';
+import { getPatients } from '@/modules/patients/patient.service';
+import { useAuthStore } from '@/stores/auth.store';
 
-const items = ref([
-  {
-    apellido: 'García',
-    nombre: 'María',
-    obraSocial: 'OSDE',
-    email: 'mariagarcia@gmail.com',
-    genero: 'Femenino',
-  },
-  {
-    apellido: 'Pérez',
-    nombre: 'Juan',
-    obraSocial: 'Swiss Medical',
-    email: 'perezj@gmail.com',
-    genero: 'Masculino',
-  },
-  {
-    apellido: 'López',
-    nombre: 'Ana',
-    obraSocial: 'Galeno',
-    email: 'analopez@gmail.com',
-    genero: 'Femenino',
-  },
-  {
-    apellido: 'Martínez',
-    nombre: 'Carlos',
-    obraSocial: 'Medifé',
-    email: '',
-    genero: 'Masculino',
-  },
-  {
-    apellido: 'Sánchez',
-    nombre: 'Lucía',
-    obraSocial: 'OSDE',
-    email: '',
-    genero: 'Femenino',
-  },
-  {
-    apellido: 'EEEEE',
-    nombre: 'MarEEEEía',
-    obraSocial: 'OSDE',
-    email: 'mariagarcia@gmail.com',
-    genero: 'Femenino',
-  },
-  {
-    apellido: 'Pérez',
-    nombre: 'Juan',
-    obraSocial: 'Swiss Medical',
-    email: 'perezj@gmail.com',
-    genero: 'Masculino',
-  },
-  {
-    apellido: 'López',
-    nombre: 'Ana',
-    obraSocial: 'Galeno',
-    email: 'analopez@gmail.com',
-    genero: 'Femenino',
-  },
-  {
-    apellido: 'Martínez',
-    nombre: 'Carlos',
-    obraSocial: 'Medifé',
-    email: '',
-    genero: 'Masculino',
-  },
-  {
-    apellido: 'Sánchez',
-    nombre: 'Lucía',
-    obraSocial: 'OSDE',
-    email: '',
-    genero: 'Femenino',
-  },
-  {
-    apellido: 'García',
-    nombre: 'María',
-    obraSocial: 'OSDE',
-    email: 'mariagarcia@gmail.com',
-    genero: 'Femenino',
-  },
-  {
-    apellido: 'Pérez',
-    nombre: 'Juan',
-    obraSocial: 'Swiss Medical',
-    email: 'perezj@gmail.com',
-    genero: 'Masculino',
-  },
-  {
-    apellido: 'AAAAA',
-    nombre: 'AAAAAna',
-    obraSocial: 'Galeno',
-    email: 'analopez@gmail.com',
-    genero: 'Femenino',
-  },
-  {
-    apellido: 'fsefa',
-    nombre: 'fes',
-    obraSocial: 'Medifé',
-    email: '',
-    genero: 'Masculino',
-  },
-  {
-    apellido: 'faesfa',
-    nombre: 'fasefa',
-    obraSocial: 'OSDE',
-    email: '',
-    genero: 'Femenino',
-  },
-]);
+const authStore = useAuthStore();
+
+const items = ref<Patient[]>([]);
+
+//TODO: reempplazar con el id del nutricionista autenticado
+const idNutricionista = authStore.nutritionistId || '';
+
+onMounted(async () => {
+  items.value = await getPatients(idNutricionista);
+});
 
 const actions: TableAction<Patient>[] = [
   {
@@ -132,6 +37,10 @@ const actions: TableAction<Patient>[] = [
 </script>
 
 <template>
+  <div class="header-pacientes">
+    <h1>Pacientes</h1>
+    <Button icon="pi pi-plus" label="Registrar nuevo paciente" />
+  </div>
   <DataTable
     :items="items"
     :columns="[
@@ -144,8 +53,20 @@ const actions: TableAction<Patient>[] = [
     ]"
     :options="actions"
     :rows="5"
+    :search="true"
     :rowPerPageOptions="[5, 10, 20]"
   />
 </template>
 
-<style scoped></style>
+<style scoped>
+.header-pacientes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3.5rem;
+}
+
+.header-pacientes h1 {
+  margin: 0;
+}
+</style>
