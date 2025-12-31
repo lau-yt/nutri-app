@@ -57,6 +57,19 @@ export function useForm<TValues extends Record<string, any>>(args: {
 
     const hasErrors = computed(() => Object.keys(errors).length > 0);
 
+    function snapshotValues(vals: TValues): TValues {
+        const out = { ...(vals as any) };
+
+        // Copiá arrays para evitar mutaciones raras
+        for (const k of Object.keys(out)) {
+            if (Array.isArray(out[k])) out[k] = [...out[k]];
+        }
+
+        return out as TValues;
+    }
+
+
+
     async function handleSubmit(
         submitFn: (vals: TValues) => Promise<void> | void
     ) {
@@ -65,7 +78,8 @@ export function useForm<TValues extends Record<string, any>>(args: {
         isSubmitting.value = true;
 
         try {
-            await submitFn(structuredClone(values));
+            await submitFn(snapshotValues(values));
+
         } finally {
             isSubmitting.value = false;
         }

@@ -6,12 +6,13 @@
 
     <NewPlanModal v-model="open" @saved="onSaved" />
 
-    <pre class="debug">{{ lastSaved }}</pre>
+    <pre class="debug">{{ lastSavedPretty }}</pre>
+
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import Button from "primevue/button";
 import NewPlanModal from "@/components/plans/newPlanModal.vue";
 import type { PlanFormValues } from "@/schemas/planFormSchema";
@@ -19,9 +20,39 @@ import type { PlanFormValues } from "@/schemas/planFormSchema";
 const open = ref(false);
 const lastSaved = ref<PlanFormValues | null>(null);
 
+const lastSavedPretty = computed(() => {
+  if (!lastSaved.value) return "—";
+  return JSON.stringify(
+    {
+      ...lastSaved.value,
+      files: (lastSaved.value as any).files?.map((f: File) => ({
+        name: f.name,
+        type: f.type,
+        size: f.size,
+        lastModified: f.lastModified
+      }))
+    },
+    null,
+    2
+  );
+});
+
+
+
 function onSaved(vals: PlanFormValues) {
   lastSaved.value = vals;
-  console.log("PLAN GUARDADO:", vals);
+  const payloadPreview = {
+    ...vals,
+    files: (vals as any).files?.map((f: File) => ({
+      name: f.name,
+      type: f.type,
+      size: f.size
+    }))
+  };
+
+  console.log("PLAN GUARDADO (raw):", vals);
+  console.log("PLAN GUARDADO (payload preview):", payloadPreview);
+
 }
 </script>
 
@@ -31,6 +62,7 @@ function onSaved(vals: PlanFormValues) {
   display: grid;
   gap: 12px;
 }
+
 .debug {
   background: #0b1020;
   color: #e6e6e6;
