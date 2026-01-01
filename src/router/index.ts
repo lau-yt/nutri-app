@@ -10,6 +10,11 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: '/registro',
+      name: 'registro',
+      component: () => import('@/views/RegisterView.vue'),
+    },
+    {
       path: '/mis-pacientes',
       name: 'mis-pacientes',
       component: () => import('@/views/ListadoPacientes.vue'),
