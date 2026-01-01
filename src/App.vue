@@ -1,26 +1,22 @@
 <script setup lang="ts">
-  import { onMounted, onUnmounted } from 'vue';
-import { api } from './services/supabase';
-import { log } from 'console';
+import { useAuth } from '@/composables/useAuth';
+import { useAuthStore } from '@/stores/auth.store';
 
-  onMounted(async () => {
-    console.log('Component mounted');
-    const response = await api.get('/rest/v1/');
-    console.log('API response received');
-    console.log('API response:', response);
-    console.log('API data:', response.data);
-    console.log('API status:', response.status);
-  });
+const { refreshSession } = useAuth();
+const authStore = useAuthStore();
 
+window.addEventListener('auth:unauthorized', async () => {
+  try {
+    await refreshSession();
+  } catch {
+    authStore.clearSession();
+    // redirigir a login si hace falta
+  }
+});
 </script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-
-  </p>
+  <RouterView />
 </template>
 
 <style scoped></style>
