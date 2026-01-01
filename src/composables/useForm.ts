@@ -1,4 +1,4 @@
-import { computed, reactive, ref } from "vue";
+﻿import { computed, reactive, ref } from "vue";
 import type { FormSchema, Field } from "@/types/forms";
 
 type Errors<T> = Partial<Record<keyof T & string, string>>;
@@ -17,18 +17,20 @@ export function useForm<TValues extends Record<string, any>>(args: {
         );
     }
 
+    function isEmptyValue(value: unknown) {
+        if (value === null || value === undefined) return true;
+        if (typeof value === "string") return value.trim() === "";
+        if (Array.isArray(value)) return value.length === 0;
+        return false;
+    }
+
     function validateField(field: Field<TValues>): string | null {
         const value = values[field.name];
         const rules = field.rules ?? [];
 
-        // required básico
-        if (field.required) {
-            const empty =
-                value === null ||
-                value === undefined ||
-                value === "" ||
-                (Array.isArray(value) && value.length === 0);
-            if (empty) return "Este campo es obligatorio.";
+        // required bǭsico
+        if (field.required && isEmptyValue(value)) {
+            return "Este campo es obligatorio.";
         }
 
         for (const rule of rules) {
@@ -37,6 +39,26 @@ export function useForm<TValues extends Record<string, any>>(args: {
         }
 
         return null;
+    }
+
+    function getFieldByName(name: keyof TValues & string): Field<TValues> | null {
+        for (const section of args.schema.sections) {
+            for (const field of section.fields) {
+                if (field.name === name) return field;
+            }
+        }
+        return null;
+    }
+
+    function validateFieldByName(name: keyof TValues & string) {
+        const field = getFieldByName(name);
+        if (!field) return;
+        const msg = validateField(field);
+        if (msg) {
+            errors[name] = msg;
+        } else {
+            delete errors[name];
+        }
     }
 
     function validate(): boolean {
@@ -60,15 +82,13 @@ export function useForm<TValues extends Record<string, any>>(args: {
     function snapshotValues(vals: TValues): TValues {
         const out = { ...(vals as any) };
 
-        // Copiá arrays para evitar mutaciones raras
+        // Copiǭ arrays para evitar mutaciones raras
         for (const k of Object.keys(out)) {
             if (Array.isArray(out[k])) out[k] = [...out[k]];
         }
 
         return out as TValues;
     }
-
-
 
     async function handleSubmit(
         submitFn: (vals: TValues) => Promise<void> | void
@@ -91,6 +111,7 @@ export function useForm<TValues extends Record<string, any>>(args: {
         hasErrors,
         isSubmitting,
         validate,
+        validateFieldByName,
         handleSubmit,
         clearErrors,
     };
