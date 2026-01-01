@@ -6,6 +6,10 @@ import 'primeicons/primeicons.css';
 
 import App from './App.vue';
 import router from './router';
+import { useAuthStore } from './stores/auth.store';
+import { useAuth } from './composables/useAuth';
+
+import './assets/main.css';
 
 const app = createApp(App);
 
@@ -21,4 +25,18 @@ app.use(PrimeVue, {
     },
   },
 });
+
+const authStore = useAuthStore();
+authStore.rehydrate();
+
+const { refreshSession } = useAuth();
+if (authStore.refresh_token) {
+  try {
+    await refreshSession();
+  } catch (error) {
+    console.error('Error refreshing session on app start:', error);
+    authStore.clearSession();
+  }
+}
+
 app.mount('#app');
