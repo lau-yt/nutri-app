@@ -14,6 +14,11 @@ const router = createRouter({
       name: 'mis-pacientes',
       component: () => import('@/views/ListadoPacientes.vue'),
     },
+    {
+      path: '/agregar-plan',
+      name: 'agregar-plan',
+      component: () => import('@/views/newPlanView.vue'),
+    },
   ],
 });
 
