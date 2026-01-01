@@ -9,11 +9,22 @@ export function useForm<TValues extends Record<string, any>>(args: {
 }) {
     const values = reactive(structuredClone(args.initialValues)) as TValues;
     const errors = reactive<Errors<TValues>>({});
+    const touched = reactive<Partial<Record<keyof TValues & string, boolean>>>({});
     const isSubmitting = ref(false);
 
     function clearErrors() {
         Object.keys(errors).forEach(
             (k) => delete errors[k as keyof Errors<TValues>]
+        );
+    }
+
+    function markTouched(name: keyof TValues & string) {
+        touched[name] = true;
+    }
+
+    function resetTouched() {
+        Object.keys(touched).forEach(
+            (k) => delete touched[k as keyof TValues & string]
         );
     }
 
@@ -50,9 +61,10 @@ export function useForm<TValues extends Record<string, any>>(args: {
         return null;
     }
 
-    function validateFieldByName(name: keyof TValues & string) {
+    function validateFieldByName(name: keyof TValues & string, opts?: { force?: boolean }) {
         const field = getFieldByName(name);
         if (!field) return;
+        if (!opts?.force && !touched[name]) return;
         const msg = validateField(field);
         if (msg) {
             errors[name] = msg;
@@ -63,6 +75,11 @@ export function useForm<TValues extends Record<string, any>>(args: {
 
     function validate(): boolean {
         clearErrors();
+        for (const section of args.schema.sections) {
+            for (const field of section.fields) {
+                touched[field.name] = true;
+            }
+        }
         let ok = true;
 
         for (const section of args.schema.sections) {
@@ -112,6 +129,8 @@ export function useForm<TValues extends Record<string, any>>(args: {
         isSubmitting,
         validate,
         validateFieldByName,
+        markTouched,
+        resetTouched,
         handleSubmit,
         clearErrors,
     };

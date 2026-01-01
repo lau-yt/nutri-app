@@ -28,6 +28,7 @@
             class="w-full"
             :invalid="Boolean(errors[field.name])"
             @update:modelValue="() => onFieldChange(field.name)"
+            @blur="() => onFieldBlur(field.name)"
           />
 
           <InputNumber
@@ -40,6 +41,7 @@
             class="w-full"
             :invalid="Boolean(errors[field.name])"
             @update:modelValue="() => onFieldChange(field.name)"
+            @blur="() => onFieldBlur(field.name)"
           />
 
           <!-- TEXTAREA -->
@@ -51,6 +53,7 @@
             autoResize
             class="w-full"
             @update:modelValue="() => onFieldChange(field.name)"
+            @blur="() => onFieldBlur(field.name)"
           />
 
           <!-- SELECT -->
@@ -65,6 +68,7 @@
             class="w-full"
             :invalid="Boolean(errors[field.name])"
             @update:modelValue="() => onFieldChange(field.name)"
+            @blur="() => onFieldBlur(field.name)"
           />
 
           <!-- DATE -->
@@ -77,6 +81,7 @@
             :showIcon="field.showIcon ?? true"
             class="w-full"
             @update:modelValue="() => onFieldChange(field.name)"
+            @blur="() => onFieldBlur(field.name)"
           />
 
           <!-- ACTIVITY LIST -->
@@ -94,6 +99,7 @@
                 :placeholder="field.typePlaceholder"
                 class="w-full"
                 @update:modelValue="() => onFieldChange(field.name)"
+                @blur="() => onFieldBlur(field.name)"
               />
               <InputNumber
                 v-model="activity.activityFrequencyWeekly"
@@ -102,6 +108,7 @@
                 class="w-full"
                 :placeholder="field.frequencyPlaceholder"
                 @update:modelValue="() => onFieldChange(field.name)"
+                @blur="() => onFieldBlur(field.name)"
               />
             </div>
             <button type="button" class="add-link" @click="addActivity(field.name)">
@@ -150,6 +157,7 @@ import Button from "primevue/button";
 type AnyValues = Record<string, any>;
 
 type ValidateField = (name: string) => void;
+type MarkTouched = (name: string) => void;
 
 const props = defineProps<{
   schema: FormSchema<AnyValues>;
@@ -158,6 +166,7 @@ const props = defineProps<{
   isSubmitting?: boolean;
   showActions?: boolean;
   validateField?: ValidateField;
+  markTouched?: MarkTouched;
 }>();
 
 const showActions = computed(() => props.showActions !== false);
@@ -178,6 +187,11 @@ function onFileSelect(name: string, files: File[] | undefined) {
 function onFieldChange(name: string) {
   if (!props.validateField) return;
   props.validateField(name);
+}
+
+function onFieldBlur(name: string) {
+  if (props.markTouched) props.markTouched(name);
+  if (props.validateField) props.validateField(name);
 }
 
 function addActivity(name: string) {

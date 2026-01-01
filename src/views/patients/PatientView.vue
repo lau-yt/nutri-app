@@ -12,6 +12,7 @@
       :isSubmitting="isSubmitting"
       :showActions="false"
       :validateField="validateFieldByName"
+      :markTouched="markTouched"
       @submit="onSubmit"
     />
 
@@ -49,12 +50,15 @@ const router = useRouter();
 const patientId = computed(() => String(route.params.id ?? ""));
 const isEdit = computed(() => !!route.params.id);
 
-const { values, errors, isSubmitting, handleSubmit, clearErrors, validateFieldByName } = useForm<PatientFormValues>({
+const { values, errors, isSubmitting, handleSubmit, clearErrors, validateFieldByName, markTouched, resetTouched } = useForm<PatientFormValues>({
   schema: patientFormSchema,
   initialValues: patientFormInitialValues,
 });
 
 onMounted(async () => {
+  clearErrors();
+  resetTouched();
+
   if (!isEdit.value) return;
 
   // MOCK: reemplazar por API real despuǸs
@@ -62,6 +66,7 @@ onMounted(async () => {
 
   Object.assign(values, mapPatientToForm(p));
   clearErrors();
+  resetTouched();
 });
 
 const onSubmit = handleSubmit(async (vals) => {
