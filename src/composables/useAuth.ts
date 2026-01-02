@@ -14,7 +14,7 @@ export function useAuth() {
   const signup = async (
     email: string,
     password: string,
-    metadata: Record<string, any>
+    profile: Record<string, any>
   ) => {
     loading.value = true;
     error.value = null;
@@ -23,7 +23,7 @@ export function useAuth() {
       email,
       password,
       options: {
-        data: metadata,
+        data: profile,
       },
     });
 

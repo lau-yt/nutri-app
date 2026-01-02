@@ -37,33 +37,43 @@ const actions: TableAction<Patient>[] = [
 </script>
 
 <template>
-  <div class="header-pacientes">
-    <h1>Pacientes</h1>
-    <Button icon="pi pi-plus" label="Registrar nuevo paciente" />
+  <div class="patients-page">
+    <div class="header-pacientes">
+      <h1>Pacientes</h1>
+      <Button icon="pi pi-plus" label="Registrar nuevo paciente" />
+    </div>
+    <DataTable
+      :items="items"
+      :columns="[
+        { field: 'apellido', header: 'Apellido', sortable: true },
+        { field: 'nombre', header: 'Nombre' },
+        { field: 'obraSocial', header: 'Obra Social' },
+        { field: 'email', header: 'Email' },
+        { field: 'genero', header: 'Género', sortable: true },
+        { header: 'Acciones' },
+      ]"
+      :options="actions"
+      :rows="5"
+      :search="true"
+      :rowPerPageOptions="[5, 10, 20]"
+    />
   </div>
-  <DataTable
-    :items="items"
-    :columns="[
-      { field: 'apellido', header: 'Apellido', sortable: true },
-      { field: 'nombre', header: 'Nombre' },
-      { field: 'obraSocial', header: 'Obra Social' },
-      { field: 'email', header: 'Email' },
-      { field: 'genero', header: 'Género', sortable: true },
-      { header: 'Acciones' },
-    ]"
-    :options="actions"
-    :rows="5"
-    :search="true"
-    :rowPerPageOptions="[5, 10, 20]"
-  />
 </template>
 
 <style scoped>
+.patients-page {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-self: stretch;
+}
+
 .header-pacientes {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 3.5rem;
 }
 
 .header-pacientes h1 {

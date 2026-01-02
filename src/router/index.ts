@@ -10,9 +10,20 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: '/registro',
+      name: 'registro',
+      component: () => import('@/views/RegisterView.vue'),
+    },
+    {
       path: '/mis-pacientes',
       name: 'mis-pacientes',
       component: () => import('@/views/ListadoPacientes.vue'),
+      meta: { wide: true }, //Con esto se aplica el estilo wide al layout
+    },
+    {
+      path: '/agregar-plan',
+      name: 'agregar-plan',
+      component: () => import('@/views/newPlanView.vue'),
     },
   ],
 });
