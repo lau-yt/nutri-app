@@ -55,38 +55,49 @@ function onRegister() {
 }
 </script>
 <template>
-  <div class="register-view">
-    <h1 class="title">Registrarse</h1>
-    <FormRenderer
-      :schema="registerFormSchema"
-      :values="values"
-      :errors="errors"
-      :isSubmitting="isSubmitting"
-      :showwActions="false"
-      @submit="onRegister"
-    />
-    <div class="button-wrapper">
-      <Button
-        label="Crear cuenta"
-        class="btn-cancel"
-        type="button"
-        :loading="isSubmitting"
-        :disabled="isSubmitting"
-        @click="onRegister"
+  <div class="register-page">
+    <div class="register-view">
+      <h1 class="title">Registrarse</h1>
+      <FormRenderer
+        :schema="registerFormSchema"
+        :values="values"
+        :errors="errors"
+        :isSubmitting="isSubmitting"
+        :showwActions="false"
+        @submit="onRegister"
       />
+      <div class="button-wrapper">
+        <Button
+          label="Crear cuenta"
+          class="btn-cancel"
+          type="button"
+          :loading="isSubmitting"
+          :disabled="isSubmitting"
+          @click="onRegister"
+        />
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
 .register-page {
-  min-height: 100vh;
-
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
+}
 
+/* Contenedor del formulario */
+.register-view {
+  width: 100%;
+  max-width: 900px;
+
+  background: rgba(255, 255, 255, 0.95);
   padding: 2rem;
+  border-radius: 16px;
+
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
 .title {
   text-align: center;

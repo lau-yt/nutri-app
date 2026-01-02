@@ -18,6 +18,7 @@ const router = createRouter({
       path: '/mis-pacientes',
       name: 'mis-pacientes',
       component: () => import('@/views/ListadoPacientes.vue'),
+      meta: { wide: true }, //Con esto se aplica el estilo wide al layout
     },
     {
       path: '/agregar-plan',
