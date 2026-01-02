@@ -4,6 +4,7 @@ import PrimeVue from 'primevue/config';
 import Aura from '@primeuix/themes/aura';
 import 'primeicons/primeicons.css';
 import ToastService from 'primevue/toastservice';
+import Ripple from 'primevue/ripple';
 
 import App from './App.vue';
 import router from './router';
@@ -19,6 +20,7 @@ app.use(router);
 
 //TODO: definir preset personalizado
 app.use(PrimeVue, {
+  ripple: true,
   theme: {
     preset: Aura,
     options: {
@@ -26,7 +28,7 @@ app.use(PrimeVue, {
     },
   },
 });
-
+app.directive('ripple', Ripple);
 const authStore = useAuthStore();
 authStore.rehydrate();
 

@@ -1,5 +1,9 @@
+<script setup lang="ts">
+import Header from '@/components/Header.vue';
+</script>
 <template>
   <div class="layout">
+    <Header />
     <main class="layout-content" :class="{ wide: $route.meta.wide }">
       <!-- class wide: Aplica la clase wide si la ruta tiene meta.wide -->
       <slot />
