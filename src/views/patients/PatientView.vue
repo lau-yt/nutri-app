@@ -5,6 +5,7 @@
       <small v-if="isEdit">ID: {{ patientId }}</small>
     </div>
 
+    <div class="form-register-view">
     <FormRenderer
       :schema="patientFormSchema"
       :values="values"
@@ -15,6 +16,7 @@
       :markTouched="markTouched"
       @submit="onSubmit"
     />
+    </div>
 
     <div class="actions">
       <Button label="Cancelar" severity="secondary" type="button" @click="router.back()" />
@@ -151,10 +153,11 @@ function mapPatientToForm(p: any): PatientFormValues {
 </script>
 
 <style scoped>
-.page { padding: 16px; display: grid; gap: 12px; justify-items: center; }
+.page { padding: 16px; display: grid; gap: 12px; justify-items: center; width: 100%; max-width: 900px; margin: 0 auto; }
 .header { display: grid; gap: 4px; text-align: center; }
-.actions { display: flex; gap: 8px; justify-content: flex-end; width: 100%; max-width: 880px; }
+.actions { display: flex; gap: 8px; justify-content: flex-end; width: 100%; max-width: 900px; }
 .header,
-.debug { width: 100%; max-width: 880px; }
+.debug { width: 100%; max-width: 900px; }
 .debug { background: #0b1020; color: #e6e6e6; padding: 12px; border-radius: 12px; overflow: auto; }
+.form-register-view { width: 100%; }
 </style>
