@@ -37,6 +37,19 @@ const router = createRouter({
         requiresAuth: true,
       },
     },
+    
+    // Rutas de pacientes edicion y creacion
+    {
+      path: "/patients/new",
+      name: "patient-new",
+      component: () => import("@/views/patients/PatientView.vue"),
+    },
+    {
+      path: "/patients/:id/edit",
+      name: "patient-edit",
+      component: () => import("@/views/patients/PatientView.vue"),
+    }
+
   ],
 });
 
