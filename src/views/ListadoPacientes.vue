@@ -19,6 +19,13 @@ onMounted(async () => {
 
 const actions: TableAction<Patient>[] = [
   {
+    label: 'Ver detalle',
+    icon: 'pi pi-eye',
+    command: (data: Patient) => {
+      console.log('Ver', data);
+    },
+  },
+  {
     label: 'Editar',
     icon: 'pi pi-pencil',
     command: (data: Patient) => {
