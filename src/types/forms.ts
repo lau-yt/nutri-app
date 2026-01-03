@@ -1,41 +1,43 @@
-﻿// Representa los diferentes tipos de campos de formulario
+// Representa los diferentes tipos de campos de formulario
 export type FieldType =
-  | "text"
-  | "email"
-  | "number"
-  | "textarea"
-  | "select"
-  | "date"
-  | "file"
-  | "activity-list";
+  | 'text'
+  | 'email'
+  | 'number'
+  | 'textarea'
+  | 'select'
+  | 'date'
+  | 'password'
+  | 'file'
+  | 'activity-list';
 
-// Representa una opciИn en un campo de selecciИn
+// Representa una opción en un campo de selección
 export type SelectOption = { label: string; value: string | number | boolean };
 
-// Representa un campo de formulario genゼrico
-export type BaseField<TValues extends Record <string,any>> = {
-    name: keyof TValues & string;
-    label: string;
-    type: FieldType;
+// Representa un campo de formulario genérico
+export type BaseField<TValues extends Record<string, any>> = {
+  name: keyof TValues & string;
+  label: string;
+  type: FieldType;
 
-    placeholder?: string;
-    required?: boolean;
-    disabled?: boolean;
-    readonly?: boolean;
+  placeholder?: string;
+  required?: boolean;
+  disabled?: boolean;
+  readonly?: boolean;
 
-    hint?: string;                                               // Texto de ayuda adicional
-    colSpan?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;  // Para diseヵo de cuadrヴcula
+  hint?: string; // Texto de ayuda adicional
+  colSpan?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12; // Para diseño de cuadrícula
 
-    rules?: Array<(value:any, values:TValues) => string | null>; // Reglas de validaciИn personalizadas
+  rules?: Array<(value: any, values: TValues) => string | null>; // Reglas de validación personalizadas
 };
 
-// Campos especヴficos para cada tipo de campo
-export type SelectField<Tvalues extends Record<string, any>> = BaseField<Tvalues> & {
-    type: "select";
+// Campos específicos para cada tipo de campo
+export type SelectField<Tvalues extends Record<string, any>> =
+  BaseField<Tvalues> & {
+    type: 'select';
     options: SelectOption[];
     optionLabel?: string;
-    optionValue?: string; 
-};
+    optionValue?: string;
+  };
 
 // Campo especИfico para campos numéricos
 export type NumberField<TValues extends Record<string, any>> = BaseField<TValues> & {
@@ -44,22 +46,6 @@ export type NumberField<TValues extends Record<string, any>> = BaseField<TValues
     max?: number;
     step?: number;
 };
-
-// Campo especВfico para campos de fecha
-export type DateField<TValues extends Record<string, any>> = BaseField<TValues> & {
-    type: "date";
-    // PrimeVue Calendar props カtiles
-    dateFormat?: string;     // "dd/mm/yy"
-    showIcon?: boolean;
-};
-
-// Campo especВfico para campos de archivo
-export type FileField<TValues extends Record<string, any>> = BaseField<TValues> & {
-    type: "file";
-    accept?: string;         // "application/pdf,image/*"
-    multiple?: boolean;
-    maxFileSize?: number;    // bytes
-  };
 
 // Campo especИfico para lista de actividades
 export type ActivityListField<TValues extends Record<string, any>> = BaseField<TValues> & {
@@ -72,16 +58,34 @@ export type ActivityListField<TValues extends Record<string, any>> = BaseField<T
     maxFrequency?: number;
 };
 
-// UniИn de todos los tipos de campos posibles
-export type Field<TValues extends Record<string, any>> =
-  | BaseField<TValues>       // text/email/textarea
-  | SelectField<TValues>
-  | NumberField<TValues>
-  | DateField<TValues>
-  | FileField<TValues>
-  | ActivityListField<TValues>;
+// Campo específico para campos de fecha
+export type DateField<TValues extends Record<string, any>> =
+  BaseField<TValues> & {
+    type: 'date';
+    // PrimeVue Calendar props útiles
+    dateFormat?: string; // "dd/mm/yy"
+    showIcon?: boolean;
+  };
 
-// Representa una secciИn del formulario que contiene mカltiples campos
+// Campo específico para campos de archivo
+export type FileField<TValues extends Record<string, any>> =
+  BaseField<TValues> & {
+    type: 'file';
+    accept?: string; // "application/pdf,image/*"
+    multiple?: boolean;
+    maxFileSize?: number; // bytes
+  };
+
+// Unión de todos los tipos de campos posibles
+export type Field<TValues extends Record<string, any>> =
+  | BaseField<TValues> // text/email/number/textarea
+  | SelectField<TValues>
+  | DateField<TValues>
+  | NumberField<TValues>
+  | ActivityListField<TValues>
+  | FileField<TValues>;
+
+// Representa una sección del formulario que contiene múltiples campos
 export type FormSection<TValues extends Record<string, any>> = {
   title?: string;
   description?: string;

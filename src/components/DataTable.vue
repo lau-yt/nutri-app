@@ -4,21 +4,10 @@ import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Menu from 'primevue/menu';
 import { ref, computed } from 'vue';
+import { FilterMatchMode } from '@primevue/core/api';
+import InputText from 'primevue/inputtext';
+import type { TableAction } from '../types/datatable.types';
 
-//TODO: mover interface Patient a archivo separado (averiguar donde)
-export interface Patient {
-  apellido: string;
-  nombre: string;
-  obraSocial: string;
-  email: string;
-  genero?: string;
-}
-
-export interface TableAction<T> {
-  label: string;
-  icon?: string;
-  command?: (data: T) => void;
-}
 const props = defineProps<{
   items: Array<T>;
   columns: {
@@ -31,10 +20,16 @@ const props = defineProps<{
   paginator?: boolean;
   rows?: number;
   rowsPerPageOptions?: number[];
+
+  search?: boolean;
 }>();
 
 const menu = ref();
 const selectedRow = ref<T | null>(null);
+
+const filters = ref({
+  global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+});
 
 const toggle = (event: any, row: T) => {
   selectedRow.value = row;
@@ -52,16 +47,30 @@ const menuModel = computed(() =>
     },
   }))
 );
+
+const filtersApplied = computed(() => {
+  return props.columns.filter((c) => c.field).map((c) => c.field as string);
+});
 </script>
 
 <template>
+  <div v-if="search ?? false" class="mb-3">
+    <span class="p-input-icon-left">
+      <i class="pi pi-search" />
+      <InputText v-model="filters.global.value" placeholder="Buscar..." />
+    </span>
+  </div>
   <DataTable
     :value="items"
+    :filters="filters"
+    :globalFilterFields="filtersApplied"
     paginator
     :rows="rows ?? 10"
     :rowsPerPageOptions="rowsPerPageOptions ?? [10, 20, 50]"
     tableStyle="min-width: 50rem"
   >
+    <template #empty> No hay coincidencias con la palabra buscada. </template>
+    <template #loading> Cargando. Por favor, espere. </template>
     <Column
       v-for="column in columns"
       :key="column.field || column.header"
