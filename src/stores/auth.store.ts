@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 
-const STORAGE_KEY = 'auth_tokens';
+export const STORAGE_KEY = 'auth_tokens';
 
 export const useAuthStore = defineStore('auth', () => {
   const userId = ref<string | null>(null);
@@ -13,7 +13,8 @@ export const useAuthStore = defineStore('auth', () => {
   const setSession = (user: any) => {
     isAuthenticated.value = true;
     userId.value = user.id;
-    nutritionistId.value = user.user_metadata?.nutritionist_id ?? null;
+    console.log('user data ', user);
+    nutritionistId.value = user.id;
   };
 
   const clearSession = () => {
@@ -23,6 +24,7 @@ export const useAuthStore = defineStore('auth', () => {
     refresh_token.value = null;
     isAuthenticated.value = false;
     localStorage.removeItem(STORAGE_KEY);
+    console.log('Session cleared', access_token.value, refresh_token.value);
   };
 
   const setTokens = (accessToken: string, refreshToken: string) => {
