@@ -15,10 +15,7 @@ const items = ref<Patient[]>([]);
 
 const idNutricionista = authStore.nutritionistId || '';
 
-//TODO: reempplazar con el id del nutricionista autenticado
-
 onMounted(async () => {
-  console.log('idNutricionista', authStore.nutritionistId);
   items.value = await getPatients(idNutricionista);
 });
 
