@@ -4,11 +4,20 @@ import Button from 'primevue/button';
 import logoHeader from '../assets/logo-header.svg';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '@/stores/auth.store';
+import { useAuth } from '@/composables/useAuth';
+
 const router = useRouter();
 
+const { logout } = useAuth();
 const authStore = useAuthStore();
 
 const isAuthenticated = computed(() => authStore.isAuthenticated);
+
+function handleLogout() {
+  //Todo: Add confirmation dialog before logout
+  logout();
+  router.push('/');
+}
 </script>
 
 <template>
@@ -39,7 +48,7 @@ const isAuthenticated = computed(() => authStore.isAuthenticated);
         icon="pi pi-sign-out pr-2"
         label="Cerrar sesión"
         v-ripple
-        @click=""
+        @click="handleLogout"
       />
     </div>
   </div>

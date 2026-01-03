@@ -37,21 +37,19 @@ export function useAuth() {
 
   const login = async (email: string, password: string) => {
     loading.value = true;
-    error.value = null;
 
-    try {
-      const { data } = await AuthApi.login({
-        email,
-        password,
-      });
-
-      authStore.setSession(data.user);
-      authStore.setTokens(data.access_token, data.refresh_token);
-    } catch (e: any) {
-      error.value = e.message;
-    } finally {
+    const { data, error: authError } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+    if (authError) {
       loading.value = false;
+      throw error;
     }
+    authStore.setSession(data.user);
+    authStore.setTokens(data.session.access_token, data.session.refresh_token);
+    error.value = null;
+    loading.value = false;
   };
 
   const logout = async () => {
