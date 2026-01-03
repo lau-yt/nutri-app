@@ -1,6 +1,5 @@
 import type { FormSchema } from '@/types/forms';
 import apiGeoref from '@/api/axiosClientGeoref';
-import { value } from '@primeuix/themes/aura/knob';
 
 export type RegisterFormValues = {
   name: string;
