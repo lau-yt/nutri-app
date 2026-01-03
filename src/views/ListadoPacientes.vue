@@ -13,10 +13,7 @@ const items = ref<Patient[]>([]);
 
 const idNutricionista = authStore.nutritionistId || '';
 
-//TODO: reempplazar con el id del nutricionista autenticado
-
 onMounted(async () => {
-  console.log('idNutricionista', authStore.nutritionistId);
   items.value = await getPatients(idNutricionista);
 });
 
@@ -57,7 +54,7 @@ const actions: TableAction<Patient>[] = [
       :options="actions"
       :rows="5"
       :search="true"
-      :rowPerPageOptions="[5, 10, 20]"
+      :rowsPerPageOptions="[5, 10, 20]"
     />
   </div>
 </template>

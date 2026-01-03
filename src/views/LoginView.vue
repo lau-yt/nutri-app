@@ -32,7 +32,6 @@ const { values, errors, isSubmitting, handleSubmit } = useForm<LoginFormValues>(
 );
 
 function onLogin() {
-  console.log('onLogin');
   handleSubmit(async (data) => {
     try {
       await login(data.email, data.password);
