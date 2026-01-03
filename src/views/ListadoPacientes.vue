@@ -5,18 +5,17 @@ import DataTable from '../components/DataTable.vue';
 import type { Patient } from '@/modules/patients/patient.types';
 import type { TableAction } from '@/types/datatable.types';
 import Button from 'primevue/button';
-import { getPatients } from '@/modules/patients/patient.service';
+import { usePatient } from '@/composables/usePatient';
 import { useAuthStore } from '@/stores/auth.store';
 
+const { listPatients } = usePatient();
 const authStore = useAuthStore();
 const router = useRouter();
 
 const items = ref<Patient[]>([]);
 
-const idNutricionista = authStore.nutritionistId || '';
-
 onMounted(async () => {
-  items.value = await getPatients(idNutricionista);
+  items.value = await listPatients();
 });
 
 const actions: TableAction<Patient>[] = [
@@ -59,7 +58,7 @@ const actions: TableAction<Patient>[] = [
       :columns="[
         { field: 'apellido', header: 'Apellido', sortable: true },
         { field: 'nombre', header: 'Nombre' },
-        { field: 'obraSocial', header: 'Obra Social' },
+        { field: 'obra_social', header: 'Obra Social' },
         { field: 'email', header: 'Email' },
         { field: 'genero', header: 'Género', sortable: true },
         { header: 'Acciones' },
