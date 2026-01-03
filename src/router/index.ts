@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomeView from '@/views/HomeView.vue';
-import { useAuthStore } from '@/stores/auth.store';
+import { authGuard } from '@/router/middleware/auth.guard';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -26,40 +26,29 @@ const router = createRouter({
       component: () => import('@/views/ListadoPacientes.vue'),
       meta: {
         wide: true, //Con esto se aplica el estilo wide al layout
-        requiresAuth: true,
       },
+      beforeEnter: authGuard,
     },
     {
       path: '/agregar-plan',
       name: 'agregar-plan',
       component: () => import('@/views/newPlanView.vue'),
-      meta: {
-        requiresAuth: true,
-      },
+      beforeEnter: authGuard,
     },
-    
+
     // Rutas de pacientes edicion y creacion
     {
-      path: "/patients/new",
-      name: "patient-new",
-      component: () => import("@/views/patients/PatientView.vue"),
+      path: '/patients/new',
+      name: 'patient-new',
+      component: () => import('@/views/patients/PatientView.vue'),
+      beforeEnter: authGuard,
     },
     {
-      path: "/patients/:id/edit",
-      name: "patient-edit",
-      component: () => import("@/views/patients/PatientView.vue"),
-    }
-
+      path: '/patients/:id/edit',
+      name: 'patient-edit',
+      component: () => import('@/views/patients/PatientView.vue'),
+      beforeEnter: authGuard,
+    },
   ],
 });
-
-router.beforeEach((to, from, next) => {
-  const requiresAuth = to.meta?.requiresAuth === true;
-  const authStore = useAuthStore();
-  if (requiresAuth && !authStore.isAuthenticated) {
-    return next('/login');
-  }
-  next();
-});
-
 export default router;
