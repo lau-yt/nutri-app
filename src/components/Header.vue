@@ -14,15 +14,22 @@ const authStore = useAuthStore();
 const isAuthenticated = computed(() => authStore.isAuthenticated);
 
 function handleLogout() {
-  //Todo: Add confirmation dialog before logout
   logout();
   router.push('/');
 }
+
+const changeRouteDynamic = computed(() => {
+  if (isAuthenticated.value) {
+    return '/mis-pacientes';
+  } else {
+    return '/';
+  }
+});
 </script>
 
 <template>
   <div class="app-header">
-    <RouterLink to="/" class="header-logo">
+    <RouterLink :to="changeRouteDynamic" class="header-logo">
       <img :src="logoHeader" alt="Logo de NutriApp" />
     </RouterLink>
     <div class="header-actions">

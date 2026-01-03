@@ -13,8 +13,15 @@ export const useAuthStore = defineStore('auth', () => {
   const setSession = (user: any) => {
     isAuthenticated.value = true;
     userId.value = user.id;
-    console.log('user data ', user);
     nutritionistId.value = user.id;
+
+    // Persistir userId junto con los tokens (crear entrada si no existe)
+    const stored = localStorage.getItem(STORAGE_KEY);
+    const data = stored ? JSON.parse(stored) : {};
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ ...data, userId: user.id })
+    );
   };
 
   const clearSession = () => {
@@ -31,19 +38,27 @@ export const useAuthStore = defineStore('auth', () => {
     access_token.value = accessToken;
     refresh_token.value = refreshToken;
 
-    // Persistencia EXPLÍCITA
+    const stored = localStorage.getItem(STORAGE_KEY);
+    const data = stored ? JSON.parse(stored) : {};
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ accessToken, refreshToken })
+      JSON.stringify({ ...data, accessToken, refreshToken })
     );
   };
   const rehydrate = () => {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
 
-    const { accessToken, refreshToken } = JSON.parse(raw);
+    const { accessToken, refreshToken, userId: storedUserId } = JSON.parse(raw);
     access_token.value = accessToken;
     refresh_token.value = refreshToken;
+
+    // Restaurar el estado de autenticación si hay tokens válidos
+    if (accessToken && refreshToken && storedUserId) {
+      userId.value = storedUserId;
+      nutritionistId.value = storedUserId;
+      isAuthenticated.value = true;
+    }
   };
 
   return {
