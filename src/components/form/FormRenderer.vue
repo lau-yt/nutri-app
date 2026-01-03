@@ -122,6 +122,8 @@ import FileUpload from 'primevue/fileupload';
 import Button from 'primevue/button';
 import Password from 'primevue/password';
 
+type ValidateField = (name: string) => void;
+type MarkTouched = (name: string) => void;
 type AnyValues = Record<string, any>;
 
 const props = defineProps<{

@@ -39,6 +39,7 @@ function onRegister() {
       toast.add({
         severity: 'success',
         summary: 'Registro exitoso',
+        detail: 'Vea su correo electrónico para verificar su cuenta.',
         life: 8000,
       });
       router.push({ name: 'home' });

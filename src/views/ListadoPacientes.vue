@@ -11,7 +11,6 @@ const authStore = useAuthStore();
 
 const items = ref<Patient[]>([]);
 
-//TODO: reempplazar con el id del nutricionista autenticado
 const idNutricionista = authStore.nutritionistId || '';
 
 onMounted(async () => {
@@ -19,6 +18,13 @@ onMounted(async () => {
 });
 
 const actions: TableAction<Patient>[] = [
+  {
+    label: 'Ver detalle',
+    icon: 'pi pi-eye',
+    command: (data: Patient) => {
+      console.log('Ver', data);
+    },
+  },
   {
     label: 'Editar',
     icon: 'pi pi-pencil',
@@ -55,7 +61,7 @@ const actions: TableAction<Patient>[] = [
       :options="actions"
       :rows="5"
       :search="true"
-      :rowPerPageOptions="[5, 10, 20]"
+      :rowsPerPageOptions="[5, 10, 20]"
     />
   </div>
 </template>

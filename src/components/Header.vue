@@ -4,16 +4,32 @@ import Button from 'primevue/button';
 import logoHeader from '../assets/logo-header.svg';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '@/stores/auth.store';
+import { useAuth } from '@/composables/useAuth';
+
 const router = useRouter();
 
+const { logout } = useAuth();
 const authStore = useAuthStore();
 
 const isAuthenticated = computed(() => authStore.isAuthenticated);
+
+function handleLogout() {
+  logout();
+  router.push('/');
+}
+
+const changeRouteDynamic = computed(() => {
+  if (isAuthenticated.value) {
+    return '/mis-pacientes';
+  } else {
+    return '/';
+  }
+});
 </script>
 
 <template>
   <div class="app-header">
-    <RouterLink to="/" class="header-logo">
+    <RouterLink :to="changeRouteDynamic" class="header-logo">
       <img :src="logoHeader" alt="Logo de NutriApp" />
     </RouterLink>
     <div class="header-actions">
@@ -39,7 +55,7 @@ const isAuthenticated = computed(() => authStore.isAuthenticated);
         icon="pi pi-sign-out pr-2"
         label="Cerrar sesión"
         v-ripple
-        @click=""
+        @click="handleLogout"
       />
     </div>
   </div>

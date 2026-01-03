@@ -18,7 +18,6 @@ const app = createApp(App);
 app.use(createPinia());
 app.use(router);
 
-//TODO: definir preset personalizado
 app.use(PrimeVue, {
   ripple: true,
   theme: {
@@ -29,19 +28,6 @@ app.use(PrimeVue, {
   },
 });
 app.directive('ripple', Ripple);
-const authStore = useAuthStore();
-authStore.rehydrate();
-
-const { refreshSession } = useAuth();
-if (authStore.refresh_token) {
-  try {
-    await refreshSession();
-  } catch (error) {
-    console.error('Error refreshing session on app start:', error);
-    authStore.clearSession();
-  }
-}
-
 app.use(ToastService);
 
 app.mount('#app');
