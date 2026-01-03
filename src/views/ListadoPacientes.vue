@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
 import DataTable from '../components/DataTable.vue';
 import type { Patient } from '@/modules/patients/patient.types';
 import type { TableAction } from '@/types/datatable.types';
@@ -8,6 +9,7 @@ import { getPatients } from '@/modules/patients/patient.service';
 import { useAuthStore } from '@/stores/auth.store';
 
 const authStore = useAuthStore();
+const router = useRouter();
 
 const items = ref<Patient[]>([]);
 
@@ -42,7 +44,11 @@ const actions: TableAction<Patient>[] = [
   <div class="patients-page">
     <div class="header-pacientes">
       <h1>Pacientes</h1>
-      <Button icon="pi pi-plus" label="Registrar nuevo paciente" />
+      <Button
+        icon="pi pi-plus"
+        label="Registrar nuevo paciente"
+        @click="router.push({ name: 'mis-pacientes-crear' })"
+      />
     </div>
     <DataTable
       :items="items"
