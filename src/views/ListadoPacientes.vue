@@ -2,7 +2,7 @@
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import DataTable from '../components/DataTable.vue';
-import type { Patient } from '@/modules/patients/patient.types';
+import type { ListPatient } from '@/modules/patients/patient.types';
 import type { TableAction } from '@/types/datatable.types';
 import Button from 'primevue/button';
 import { usePatient } from '@/composables/usePatient';
@@ -12,31 +12,32 @@ const { listPatients } = usePatient();
 const authStore = useAuthStore();
 const router = useRouter();
 
-const items = ref<Patient[]>([]);
+const items = ref<ListPatient[]>([]);
 
 onMounted(async () => {
   items.value = await listPatients();
 });
 
-const actions: TableAction<Patient>[] = [
+const actions: TableAction<ListPatient>[] = [
   {
     label: 'Ver detalle',
     icon: 'pi pi-eye',
-    command: (data: Patient) => {
-      console.log('Ver', data);
+    command: (data: ListPatient) => {
+      console.log('Ver data', data);
+      router.push({ name: 'mis-pacientes-detalle', params: { id: data.id } });
     },
   },
   {
     label: 'Editar',
     icon: 'pi pi-pencil',
-    command: (data: Patient) => {
+    command: (data: ListPatient) => {
       console.log('Editar', data);
     },
   },
   {
     label: 'Eliminar',
     icon: 'pi pi-trash',
-    command: (data: Patient) => {
+    command: (data: ListPatient) => {
       console.log('Eliminar', data);
     },
   },

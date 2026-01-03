@@ -1,12 +1,22 @@
-export interface Patient {
+export interface ListPatient {
+  id?: string;
   apellido: string;
   nombre: string;
-  obraSocial: string;
+  obra_social: string;
   email: string;
   genero?: string;
 }
 
-export interface NewPatient {
+export interface Plan {
+  id: string;
+  plan_id: string;
+  file_url: string;
+  file_name: string;
+  uploaded_at: string;
+  objetivo: string;
+}
+
+export interface Patient {
   nutritionist_id: string;
   nombre: string;
   apellido: string;
@@ -20,4 +30,5 @@ export interface NewPatient {
   intolerancias: string;
   preferencias_alimentarias: string;
   notas: string;
+  plans: Plan[];
 }

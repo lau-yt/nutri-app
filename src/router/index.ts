@@ -38,18 +38,23 @@ const router = createRouter({
 
     // Rutas de pacientes edicion y creacion
     {
-      path: "/mis-pacientes/crear",
-      name: "mis-pacientes-crear",
-      component: () => import("@/views/patients/PatientView.vue"),
+      path: '/mis-pacientes/crear',
+      name: 'mis-pacientes-crear',
+      component: () => import('@/views/patients/PatientView.vue'),
       beforeEnter: authGuard,
     },
     {
-      path: "/mis-pacientes/:id/editar",
-      name: "mis-pacientes-editar",
-      component: () => import("@/views/patients/PatientView.vue"),
+      path: '/mis-pacientes/:id/editar',
+      name: 'mis-pacientes-editar',
+      component: () => import('@/views/patients/PatientView.vue'),
       beforeEnter: authGuard,
-    }
-
+    },
+    {
+      path: '/mis-pacientes/:id/detalle',
+      name: 'mis-pacientes-detalle',
+      component: () => import('@/views/patients/PatientDetailView.vue'),
+      beforeEnter: authGuard,
+    },
   ],
 });
 export default router;
