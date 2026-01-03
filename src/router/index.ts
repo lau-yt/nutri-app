@@ -40,13 +40,13 @@ const router = createRouter({
     
     // Rutas de pacientes edicion y creacion
     {
-      path: "/patients/new",
-      name: "patient-new",
+      path: "/mis-pacientes/crear",
+      name: "mis-pacientes-crear",
       component: () => import("@/views/patients/PatientView.vue"),
     },
     {
-      path: "/patients/:id/edit",
-      name: "patient-edit",
+      path: "/mis-pacientes/:id/editar",
+      name: "mis-pacientes-editar",
       component: () => import("@/views/patients/PatientView.vue"),
     }
 
