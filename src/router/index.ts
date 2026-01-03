@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomeView from '@/views/HomeView.vue';
+import { authGuard } from '@/router/middleware/auth.guard';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -10,6 +11,11 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: '/login',
+      name: 'login',
+      component: () => import('@/views/LoginView.vue'),
+    },
+    {
       path: '/registro',
       name: 'registro',
       component: () => import('@/views/RegisterView.vue'),
@@ -18,14 +24,31 @@ const router = createRouter({
       path: '/mis-pacientes',
       name: 'mis-pacientes',
       component: () => import('@/views/ListadoPacientes.vue'),
-      meta: { wide: true }, //Con esto se aplica el estilo wide al layout
+      meta: {
+        wide: true, //Con esto se aplica el estilo wide al layout
+      },
+      beforeEnter: authGuard,
     },
     {
       path: '/agregar-plan',
       name: 'agregar-plan',
       component: () => import('@/views/newPlanView.vue'),
+      beforeEnter: authGuard,
+    },
+
+    // Rutas de pacientes edicion y creacion
+    {
+      path: '/patients/new',
+      name: 'patient-new',
+      component: () => import('@/views/patients/PatientView.vue'),
+      beforeEnter: authGuard,
+    },
+    {
+      path: '/patients/:id/edit',
+      name: 'patient-edit',
+      component: () => import('@/views/patients/PatientView.vue'),
+      beforeEnter: authGuard,
     },
   ],
 });
-
 export default router;

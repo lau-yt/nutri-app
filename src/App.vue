@@ -3,8 +3,11 @@ import Toast from 'primevue/toast';
 import BaseLayout from './layouts/BaseLayout.vue';
 import { useAuth } from '@/composables/useAuth';
 import { useAuthStore } from '@/stores/auth.store';
+import { useRouter } from 'vue-router';
+import { onMounted } from 'vue';
 
-const { refreshSession } = useAuth();
+const router = useRouter();
+const { refreshSession, iniAtuh } = useAuth();
 const authStore = useAuthStore();
 
 window.addEventListener('auth:unauthorized', async () => {
@@ -12,8 +15,12 @@ window.addEventListener('auth:unauthorized', async () => {
     await refreshSession();
   } catch {
     authStore.clearSession();
-    // redirigir a login si hace falta
+    router.push('/login');
   }
+});
+
+onMounted(() => {
+  iniAtuh();
 });
 </script>
 

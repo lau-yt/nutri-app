@@ -1,6 +1,8 @@
 import axios from 'axios';
 import { env } from '../config/env';
 import { useAuthStore } from '@/stores/auth.store';
+import { useAuth } from '@/composables/useAuth';
+import router from '@/router';
 
 const api = axios.create({
   baseURL: `${env.urldb}`,
@@ -20,11 +22,26 @@ api.interceptors.request.use((config) => {
 
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      window.dispatchEvent(new CustomEvent('auth:unauthorized'));
-    }
 
+  async (error) => {
+    const { refreshSession, logout } = useAuth();
+
+    const originalRequest = error.config;
+
+    if (error.response?.status === 401 && !originalRequest._retry) {
+      originalRequest._retry = true;
+
+      try {
+        const newAccessToken = await refreshSession();
+
+        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+
+        return api(originalRequest);
+      } catch (refreshError) {
+        logout();
+        router.push({ name: 'login' });
+      }
+    }
     return Promise.reject(error);
   }
 );

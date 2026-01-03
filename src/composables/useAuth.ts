@@ -37,21 +37,19 @@ export function useAuth() {
 
   const login = async (email: string, password: string) => {
     loading.value = true;
-    error.value = null;
 
-    try {
-      const { data } = await AuthApi.login({
-        email,
-        password,
-      });
-
-      authStore.setSession(data.user);
-      authStore.setTokens(data.access_token, data.refresh_token);
-    } catch (e: any) {
-      error.value = e.message;
-    } finally {
+    const { data, error: authError } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+    if (authError) {
       loading.value = false;
+      throw error;
     }
+    authStore.setSession(data.user);
+    authStore.setTokens(data.session.access_token, data.session.refresh_token);
+    error.value = null;
+    loading.value = false;
   };
 
   const logout = async () => {
@@ -72,6 +70,33 @@ export function useAuth() {
     return data.access_token;
   };
 
+  const iniAtuh = async () => {
+    const authStore = useAuthStore();
+
+    authStore.rehydrate();
+    if (!authStore.refresh_token) return;
+
+    const { data, error: authError } = await supabase.auth.getSession();
+
+    if (!authError && data.session) {
+      authStore.setSession(data.session.user);
+      authStore.setTokens(
+        data.session.access_token,
+        data.session.refresh_token
+      );
+      return;
+    }
+
+    // Si no hay sesión en Supabase pero tenemos refresh_token, intentar refrescar
+    if (authStore.refresh_token) {
+      try {
+        await refreshSession();
+      } catch (error) {
+        authStore.clearSession();
+      }
+    }
+  };
+
   return {
     loading,
     error,
@@ -80,5 +105,6 @@ export function useAuth() {
     login,
     logout,
     refreshSession,
+    iniAtuh,
   };
 }
