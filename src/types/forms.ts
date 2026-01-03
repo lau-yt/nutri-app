@@ -7,7 +7,8 @@ export type FieldType =
   | 'select'
   | 'date'
   | 'password'
-  | 'file';
+  | 'file'
+  | 'activity-list';
 
 // Representa una opción en un campo de selección
 export type SelectOption = { label: string; value: string | number | boolean };
@@ -38,6 +39,25 @@ export type SelectField<Tvalues extends Record<string, any>> =
     optionValue?: string;
   };
 
+// Campo especИfico para campos numéricos
+export type NumberField<TValues extends Record<string, any>> = BaseField<TValues> & {
+    type: "number";
+    min?: number;
+    max?: number;
+    step?: number;
+};
+
+// Campo especИfico para lista de actividades
+export type ActivityListField<TValues extends Record<string, any>> = BaseField<TValues> & {
+    type: "activity-list";
+    options: SelectOption[];
+    addLabel?: string;
+    typePlaceholder?: string;
+    frequencyPlaceholder?: string;
+    minFrequency?: number;
+    maxFrequency?: number;
+};
+
 // Campo específico para campos de fecha
 export type DateField<TValues extends Record<string, any>> =
   BaseField<TValues> & {
@@ -61,6 +81,8 @@ export type Field<TValues extends Record<string, any>> =
   | BaseField<TValues> // text/email/number/textarea
   | SelectField<TValues>
   | DateField<TValues>
+  | NumberField<TValues>
+  | ActivityListField<TValues>
   | FileField<TValues>;
 
 // Representa una sección del formulario que contiene múltiples campos
