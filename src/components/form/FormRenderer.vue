@@ -3,7 +3,9 @@
     <div v-for="(section, sIdx) in schema.sections" :key="sIdx" class="section">
       <div v-if="section.title" class="section__header">
         <h3 class="section__title">{{ section.title }}</h3>
-        <p v-if="section.description" class="section__desc">{{ section.description }}</p>
+        <p v-if="section.description" class="section__desc">
+          {{ section.description }}
+        </p>
       </div>
 
       <div class="grid">
@@ -46,6 +48,10 @@
             :min="field.min"
             :max="field.max"
             :step="field.step"
+            mode="decimal"
+            :minFractionDigits="0"
+            :maxFractionDigits="2"
+            :useGrouping="false"
             class="w-full"
             :invalid="Boolean(errors[field.name])"
             @update:modelValue="() => onFieldChange(field.name)"
@@ -119,8 +125,12 @@
                 @blur="() => onFieldBlur(field.name)"
               />
             </div>
-            <button type="button" class="add-link" @click="addActivity(field.name)">
-              {{ field.addLabel ?? "Agregar mas actividades" }}
+            <button
+              type="button"
+              class="add-link"
+              @click="addActivity(field.name)"
+            >
+              {{ field.addLabel ?? 'Agregar mas actividades' }}
             </button>
           </div>
 
@@ -138,7 +148,9 @@
           />
 
           <small v-if="field.hint" class="hint">{{ field.hint }}</small>
-          <small v-if="errors[field.name]" class="error">{{ errors[field.name] }}</small>
+          <small v-if="errors[field.name]" class="error">{{
+            errors[field.name]
+          }}</small>
         </div>
       </div>
     </div>
@@ -192,7 +204,6 @@ function onFileSelect(name: string, files: File[] | undefined) {
   emit('file-select', { name, files: files ?? [] });
 }
 
-
 function onFieldChange(name: string) {
   if (!props.validateField) return;
   props.validateField(name);
@@ -206,10 +217,9 @@ function onFieldBlur(name: string) {
 function addActivity(name: string) {
   const list = props.values[name];
   if (!Array.isArray(list)) return;
-  list.push({ activityType: "", activityFrequencyWeekly: null });
+  list.push({ activityType: '', activityFrequencyWeekly: null });
   onFieldChange(name);
 }
-
 </script>
 
 <style scoped>
@@ -272,20 +282,46 @@ function addActivity(name: string) {
   width: 100%;
 }
 
-
 /* lista de actividades estilos */
 
-.activity-list { display: flex; flex-direction: column; gap: 10px; }
-.activity-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px 16px; }
-.activity-row > :first-child { grid-column: span 6; }
-.activity-row > :nth-child(2) { grid-column: span 6; }
-.add-link { background: transparent; border: 0; padding: 0; color: #5a52c8; font-size: 12px; cursor: pointer; text-align: left; }
-.add-link:hover { text-decoration: underline; }
-
-@media (max-width: 720px) {
-  .col { grid-column: span 12 !important; }
-  .activity-row > :first-child { grid-column: span 12; }
-  .activity-row > :nth-child(2) { grid-column: span 12; }
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.activity-row {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px 16px;
+}
+.activity-row > :first-child {
+  grid-column: span 6;
+}
+.activity-row > :nth-child(2) {
+  grid-column: span 6;
+}
+.add-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #5a52c8;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+.add-link:hover {
+  text-decoration: underline;
 }
 
+@media (max-width: 720px) {
+  .col {
+    grid-column: span 12 !important;
+  }
+  .activity-row > :first-child {
+    grid-column: span 12;
+  }
+  .activity-row > :nth-child(2) {
+    grid-column: span 12;
+  }
+}
 </style>

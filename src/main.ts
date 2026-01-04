@@ -8,8 +8,7 @@ import Ripple from 'primevue/ripple';
 
 import App from './App.vue';
 import router from './router';
-import { useAuthStore } from './stores/auth.store';
-import { useAuth } from './composables/useAuth';
+import ConfirmationService from 'primevue/confirmationservice';
 
 import './assets/main.css';
 
@@ -29,5 +28,6 @@ app.use(PrimeVue, {
 });
 app.directive('ripple', Ripple);
 app.use(ToastService);
+app.use(ConfirmationService);
 
 app.mount('#app');

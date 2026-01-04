@@ -4,4 +4,6 @@ export const env = {
   appName: import.meta.env.VITE_APP_NAME,
   urldb: import.meta.env.VITE_URL_DB,
   keydb: import.meta.env.VITE_KEY_DB,
+  edgeUploadPlanUrl: import.meta.env.VITE_EDGE_UPLOAD_PLAN_URL,
+  edgeCreatePatientUrl: import.meta.env.VITE_EDGE_CREATE_PATIENT_URL,
 };
