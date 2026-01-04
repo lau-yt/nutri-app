@@ -5,14 +5,15 @@ import DataTable from '../components/DataTable.vue';
 import type { ListPatient } from '@/modules/patients/patient.types';
 import type { TableAction } from '@/types/datatable.types';
 import Button from 'primevue/button';
+import ConfirmDialog from 'primevue/confirmdialog';
 import { usePatient } from '@/composables/usePatient';
-import { useAuthStore } from '@/stores/auth.store';
 import { useToast } from 'primevue/usetoast';
+import { useConfirm } from 'primevue/useconfirm';
 
 const { listPatients, removePatient } = usePatient();
-const authStore = useAuthStore();
 const router = useRouter();
 const toast = useToast();
+const confirm = useConfirm();
 
 const items = ref<ListPatient[]>([]);
 
@@ -38,35 +39,43 @@ const actions: TableAction<ListPatient>[] = [
   {
     label: 'Eliminar',
     icon: 'pi pi-trash',
-    command: async (data: ListPatient) => {
-      if (!data?.id) {
-        toast.add({
-          severity: 'error',
-          summary: 'Error al eliminar',
-          detail: 'No se pudo identificar al paciente.',
-          life: 5000,
-        });
-        return;
-      }
+    command: (data: ListPatient) => {
+      confirm.require({
+        message: `¿Estás seguro de que deseas eliminar al paciente ${data.nombre} ${data.apellido}? Esta acción no se puede deshacer.`,
+        header: 'Confirmar eliminación',
+        icon: 'pi pi-exclamation-triangle',
+        acceptLabel: 'Sí, eliminar',
+        rejectLabel: 'Cancelar',
+        accept: async () => {
+          if (!data?.id) {
+            toast.add({
+              severity: 'error',
+              summary: 'Error al eliminar',
+              detail: 'No se pudo identificar al paciente.',
+              life: 5000,
+            });
+            return;
+          }
 
-      const removed = await removePatient(data.id);
-      if (removed) {
-        console.log('Paciente eliminado', removed);
-        items.value = items.value.filter((item) => item.id !== data.id);
-        toast.add({
-          severity: 'success',
-          summary: 'Paciente eliminado',
-          detail: 'El paciente fue eliminado correctamente.',
-          life: 5000,
-        });
-        return;
-      }
+          const removed = await removePatient(data.id);
+          if (removed) {
+            items.value = items.value.filter((item) => item.id !== data.id);
+            toast.add({
+              severity: 'success',
+              summary: 'Paciente eliminado',
+              detail: 'El paciente fue eliminado correctamente.',
+              life: 5000,
+            });
+            return;
+          }
 
-      toast.add({
-        severity: 'error',
-        summary: 'Error al eliminar',
-        detail: 'No se pudo eliminar el paciente. Intente nuevamente.',
-        life: 5000,
+          toast.add({
+            severity: 'error',
+            summary: 'Error al eliminar',
+            detail: 'No se pudo eliminar el paciente. Intente nuevamente.',
+            life: 5000,
+          });
+        },
       });
     },
   },
@@ -83,6 +92,8 @@ const actions: TableAction<ListPatient>[] = [
         @click="router.push({ name: 'mis-pacientes-crear' })"
       />
     </div>
+    <ConfirmDialog></ConfirmDialog>
+
     <DataTable
       :items="items"
       :columns="[
