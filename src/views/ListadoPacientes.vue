@@ -25,7 +25,6 @@ const actions: TableAction<ListPatient>[] = [
     label: 'Ver detalle',
     icon: 'pi pi-eye',
     command: (data: ListPatient) => {
-      console.log('Ver data', data);
       router.push({ name: 'mis-pacientes-detalle', params: { id: data.id } });
     },
   },
@@ -95,7 +94,7 @@ const actions: TableAction<ListPatient>[] = [
         { header: 'Acciones' },
       ]"
       :options="actions"
-      :rows="5"
+      :rows="20"
       :search="true"
       :rowsPerPageOptions="[5, 10, 20]"
     />

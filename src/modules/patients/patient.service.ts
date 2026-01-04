@@ -15,7 +15,6 @@ export const getPatients = async (idNutricionista: string) => {
 };
 
 export const addPatient = async (patientData: PatientPayload) => {
-  console.log('addPatient - patientData:', patientData);
   const { data } = await createPatient(patientData);
 };
 
@@ -41,7 +40,6 @@ export const getPatientActivityById = async (idPatient: string) => {
 
 export const getPatientPlansById = async (idPatient: string) => {
   const { data } = await getPlansByPatientId(idPatient);
-  console.log('getPatientPlansById - data:', data);
   return data;
 };
 

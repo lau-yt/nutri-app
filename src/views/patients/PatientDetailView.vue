@@ -17,7 +17,6 @@ const patientId = route.params.id as string;
 
 onMounted(async () => {
   const result = await detailPatient(patientId);
-  console.log('PatientDetailView - patient loaded:', result);
   patient.value = Array.isArray(result) ? result[0] : result;
 });
 

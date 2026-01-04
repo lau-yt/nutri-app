@@ -1,6 +1,5 @@
 ﻿// src/schemas/patientFormSchema.ts
 import type {
-  Activity,
   PatientActivityPayload,
   TipoActividad,
 } from '@/modules/patients/patient.types';

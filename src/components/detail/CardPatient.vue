@@ -4,6 +4,7 @@ import Card from 'primevue/card';
 import Button from 'primevue/button';
 import type { Patient } from '@/modules/patients/patient.types';
 import { formatDate } from '@/helpers/dateFormat';
+import { onMounted } from 'vue';
 
 const router = useRouter();
 
