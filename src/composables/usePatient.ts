@@ -4,6 +4,7 @@ import {
   getPatientById,
   getPatientActivityById,
   patchPatientSoft,
+  getPatientPlansById,
 } from '@/modules/patients/patient.service';
 import type { Patient } from '@/modules/patients/patient.types';
 import { useAuthStore } from '@/stores/auth.store';
@@ -32,6 +33,7 @@ function mapFormToNewPatient(
     intolerancias: vals.intolerances.trim(),
     preferencias_alimentarias: vals.foodPreferences.trim(),
     notas: vals.notes.trim(),
+    activities: vals.activities || [],
   };
 }
 
@@ -53,8 +55,10 @@ export const usePatient = () => {
   const detailPatient = async (idPatient: string) => {
     const patient = await getPatientById(idPatient);
     const activities = await getPatientActivityById(idPatient);
+    const plans = await getPatientPlansById(idPatient);
     if (patient && patient.length > 0) {
       patient[0].activities = activities;
+      patient[0].plans = plans || [];
     }
     return patient;
   };

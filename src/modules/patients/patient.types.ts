@@ -8,8 +8,8 @@ export interface ListPatient {
 }
 
 export interface Activity {
-  id: string;
-  patient_id: string;
+  id?: string;
+  patient_id?: string;
   activity_nombre: string;
   frecuencia_semanal: number;
 }
