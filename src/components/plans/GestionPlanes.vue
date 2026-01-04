@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import Button from 'primevue/button';
 import { formatDate } from '@/helpers/dateFormat';
+import { env } from '@/config/env';
 import type { Plan } from '@/modules/patients/patient.types';
 
 type PlanItem = Plan & {
@@ -39,8 +40,19 @@ function getPlanDate(plan: PlanItem) {
   return plan.plan_created_at || plan.uploaded_at || plan.created_at || '';
 }
 
+function getPlanFileUrl(plan: PlanItem) {
+  if (!plan.file_url) return '';
+  return `${env.urldb}/storage/v1/object/public/${plan.file_url}`;
+}
+
 function onNewPlan() {
   emit('new-plan');
+}
+
+function onOpenAttachment(plan: PlanItem) {
+  const url = getPlanFileUrl(plan);
+  if (!url) return;
+  window.open(url, '_blank', 'noopener');
 }
 </script>
 
@@ -89,6 +101,15 @@ function onNewPlan() {
         <div class="plan-row">
           <span class="label">Fecha de emision:</span>
           <span class="value">{{ formatDate(getPlanDate(plan)) }}</span>
+        </div>
+        <div v-if="plan.file_url" class="plan-actions">
+          <Button
+            label="Ver detalle adjunto"
+            icon="pi pi-file-pdf"
+            severity="secondary"
+            outlined
+            @click="onOpenAttachment(plan)"
+          />
         </div>
       </article>
     </div>
@@ -173,6 +194,10 @@ function onNewPlan() {
 
 .plan-row:last-child {
   margin-bottom: 0;
+}
+
+.plan-actions {
+  margin-top: 10px;
 }
 
 .label {
