@@ -17,6 +17,24 @@ function mapFormToNewPatient(
   vals: PatientFormValues,
   nutritionistId: string
 ): PatientPayload {
+  const hasAnyActivityFilled =
+    Array.isArray(vals.activities) &&
+    vals.activities.some((activity: any) => {
+      const rawName =
+        typeof activity.activity_nombre === 'string'
+          ? activity.activity_nombre
+          : typeof activity.activityType === 'string'
+          ? activity.activityType
+          : '';
+
+      const name = rawName.trim();
+
+      const frequency =
+        activity.frecuencia_semanal ?? activity.activityFrequencyWeekly ?? null;
+
+      return name !== '' || typeof frequency === 'number';
+    });
+
   return {
     nutritionist_id: nutritionistId,
     name: vals.name.trim(),
@@ -39,7 +57,9 @@ function mapFormToNewPatient(
     intolerancias: vals.intolerances?.trim() ? vals.intolerances.trim() : null,
     notes: vals.notes?.trim() ? vals.notes.trim() : null,
     activities:
-      vals.activities && vals.activities.length > 0 ? vals.activities : null,
+      hasAnyActivityFilled && vals.activities && vals.activities.length > 0
+        ? vals.activities
+        : null,
   };
 }
 
