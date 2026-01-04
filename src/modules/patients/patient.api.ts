@@ -6,7 +6,7 @@ export const fetchPatients = (idNutricionista: string) =>
   );
 
 export const createPatient = (patientData: any) =>
-  api.post('/rest/v1/patients', patientData);
+  api.post('/functions/v1/create-patient', patientData);
 
 export const deletePatient = (patientId: string) =>
   // api.patch(`/rest/v1/patients?id=eq.${patientId}`, { active: false });
@@ -27,3 +27,9 @@ export const activityPatientId = (idPatient: string) =>
   api.get(
     `/rest/v1/patient_activity_with_name?patient_id=eq.${idPatient}&select=*`
   );
+
+export const getPlansByPatientId = (idPatient: string) =>
+  api.get(`/rest/v1/patient_plans_with_file?patient_id=eq.${idPatient}`);
+
+export const getActivitiesByPatient = () =>
+  api.get(`/rest/v1/activities?select=*`);

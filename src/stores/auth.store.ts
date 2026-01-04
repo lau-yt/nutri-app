@@ -31,7 +31,6 @@ export const useAuthStore = defineStore('auth', () => {
     refresh_token.value = null;
     isAuthenticated.value = false;
     localStorage.removeItem(STORAGE_KEY);
-    console.log('Session cleared', access_token.value, refresh_token.value);
   };
 
   const setTokens = (accessToken: string, refreshToken: string) => {

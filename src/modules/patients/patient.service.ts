@@ -4,15 +4,17 @@ import {
   fetchPatientById,
   activityPatientId,
   deletePatient,
+  getPlansByPatientId,
+  getActivitiesByPatient,
 } from './patient.api';
-import type { Patient } from './patient.types';
+import type { Patient, PatientPayload } from './patient.types';
 
 export const getPatients = async (idNutricionista: string) => {
   const { data } = await fetchPatients(idNutricionista);
   return data;
 };
 
-export const addPatient = async (patientData: Patient) => {
+export const addPatient = async (patientData: PatientPayload) => {
   const { data } = await createPatient(patientData);
 };
 
@@ -33,5 +35,15 @@ export const getPatientById = async (idPatient: string) => {
 
 export const getPatientActivityById = async (idPatient: string) => {
   const { data } = await activityPatientId(idPatient);
+  return data;
+};
+
+export const getPatientPlansById = async (idPatient: string) => {
+  const { data } = await getPlansByPatientId(idPatient);
+  return data;
+};
+
+export const getAllActivities = async () => {
+  const { data } = await getActivitiesByPatient();
   return data;
 };
