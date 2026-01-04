@@ -2,40 +2,73 @@
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import DataTable from '../components/DataTable.vue';
-import type { Patient } from '@/modules/patients/patient.types';
+import type { ListPatient } from '@/modules/patients/patient.types';
 import type { TableAction } from '@/types/datatable.types';
 import Button from 'primevue/button';
 import { usePatient } from '@/composables/usePatient';
 import { useAuthStore } from '@/stores/auth.store';
+import { useToast } from 'primevue/usetoast';
 
-const { listPatients } = usePatient();
+const { listPatients, removePatient } = usePatient();
 const authStore = useAuthStore();
 const router = useRouter();
+const toast = useToast();
 
-const items = ref<Patient[]>([]);
+const items = ref<ListPatient[]>([]);
 
-onMounted(async () => { items.value = await listPatients(); });
+onMounted(async () => {
+  items.value = await listPatients();
+});
 
-const actions: TableAction<Patient>[] = [
+const actions: TableAction<ListPatient>[] = [
   {
     label: 'Ver detalle',
     icon: 'pi pi-eye',
-    command: (data: Patient) => {
-      console.log('Ver', data);
+    command: (data: ListPatient) => {
+      console.log('Ver data', data);
+      router.push({ name: 'mis-pacientes-detalle', params: { id: data.id } });
     },
   },
   {
     label: 'Editar',
     icon: 'pi pi-pencil',
-    command: (data: Patient) => {
+    command: (data: ListPatient) => {
       console.log('Editar', data);
     },
   },
   {
     label: 'Eliminar',
     icon: 'pi pi-trash',
-    command: (data: Patient) => {
-      console.log('Eliminar', data);
+    command: async (data: ListPatient) => {
+      if (!data?.id) {
+        toast.add({
+          severity: 'error',
+          summary: 'Error al eliminar',
+          detail: 'No se pudo identificar al paciente.',
+          life: 5000,
+        });
+        return;
+      }
+
+      const removed = await removePatient(data.id);
+      if (removed) {
+        console.log('Paciente eliminado', removed);
+        items.value = items.value.filter((item) => item.id !== data.id);
+        toast.add({
+          severity: 'success',
+          summary: 'Paciente eliminado',
+          detail: 'El paciente fue eliminado correctamente.',
+          life: 5000,
+        });
+        return;
+      }
+
+      toast.add({
+        severity: 'error',
+        summary: 'Error al eliminar',
+        detail: 'No se pudo eliminar el paciente. Intente nuevamente.',
+        life: 5000,
+      });
     },
   },
 ];
