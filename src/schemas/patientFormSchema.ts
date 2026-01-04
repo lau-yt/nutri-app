@@ -1,6 +1,5 @@
 ﻿// src/schemas/patientFormSchema.ts
 import type {
-  Activity,
   PatientActivityPayload,
   TipoActividad,
 } from '@/modules/patients/patient.types';
@@ -103,6 +102,15 @@ function minNumber(min: number, msg: string) {
   };
 }
 
+function maxNumber(max: number, msg: string) {
+  return (v: unknown) => {
+    if (isEmpty(v)) return null;
+    const n = Number(String(v).replace(',', '.'));
+    if (!Number.isFinite(n)) return 'Debe ser un número válido.';
+    if (n > max) return msg;
+    return null;
+  };
+}
 function intBetween(min: number, max: number) {
   return (v: unknown) => {
     if (isEmpty(v)) return null;
@@ -176,11 +184,16 @@ export const patientFormSchema: FormSchema<PatientFormValues> = {
           required: false,
           colSpan: 6,
           rules: [
-            (v) => {
-              if (isEmpty(v)) return null;
-              const s = String(v).trim();
-              if (!/^\d{6,10}$/.test(s))
-                return 'Ingresá un DNI válido (solo números).';
+            (values) => {
+              if (isEmpty(values)) return null;
+              const s = String(values).trim();
+              if (s.length === 0) return null;
+              if (!/^\d+$/.test(s)) {
+                return 'DNI inválido. Solo se permiten dígitos.';
+              }
+              if (!/^\d{6,10}$/.test(s)) {
+                return 'DNI inválido. Debe contener entre 6 y 10 dígitos.';
+              }
               return null;
             },
           ],
@@ -222,6 +235,7 @@ export const patientFormSchema: FormSchema<PatientFormValues> = {
           rules: [
             (v) => (isNumeric(v) ? null : 'Debe ser un número válido.'),
             minNumber(1, 'El peso debe ser mayor a 0.'),
+            maxNumber(500, 'El peso debe ser menor a 500.'),
           ],
         },
         {
@@ -242,7 +256,7 @@ export const patientFormSchema: FormSchema<PatientFormValues> = {
         },
         {
           name: 'heightM',
-          label: 'Altura (cm)',
+          label: 'Altura (m)',
           type: 'number',
           placeholder: 'Ej: 1.78',
           required: true,
@@ -251,6 +265,7 @@ export const patientFormSchema: FormSchema<PatientFormValues> = {
           rules: [
             (v) => (isNumeric(v) ? null : 'Debe ser un número válido.'),
             minNumber(0.5, 'La altura debe ser mayor a 0.'),
+            maxNumber(3, 'La altura debe ser menor a 3.'),
           ],
         },
       ],
@@ -266,9 +281,9 @@ export const patientFormSchema: FormSchema<PatientFormValues> = {
           colSpan: 12,
           addLabel: 'Agregar más actividades',
           typePlaceholder: 'Elegí una opción',
-          frequencyPlaceholder: 'Frecuencia semanal',
+          frequencyPlaceholder: 'Frecuencia semanal (0-7)',
           minFrequency: 0,
-          maxFrequency: 14,
+          maxFrequency: 7,
           options: activities,
         },
       ],
