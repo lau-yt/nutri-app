@@ -1,6 +1,11 @@
 ﻿// src/schemas/patientFormSchema.ts
-import type { Activity } from '@/modules/patients/patient.types';
+import type {
+  Activity,
+  PatientActivityPayload,
+  TipoActividad,
+} from '@/modules/patients/patient.types';
 import type { FormSchema } from '@/types/forms';
+import { getAllActivities } from '../modules/patients/patient.service';
 
 export type GenderOption =
   | 'Femenino'
@@ -28,10 +33,17 @@ export type PatientFormValues = {
   intolerances: string;
 
   // Actividad física (opcional)
-  activities: Array<Activity>;
+  activities: Array<PatientActivityPayload>;
 
   notes: string;
 };
+
+const activities = await getAllActivities().then((response: any) => {
+  return response.map((act: TipoActividad) => ({
+    label: act.nombre,
+    value: act.id,
+  }));
+});
 
 export const patientFormInitialValues: PatientFormValues = {
   name: '',
@@ -257,14 +269,7 @@ export const patientFormSchema: FormSchema<PatientFormValues> = {
           frequencyPlaceholder: 'Frecuencia semanal',
           minFrequency: 0,
           maxFrequency: 14,
-          options: [
-            { label: 'Running', value: 'Running' },
-            { label: 'Natación', value: 'Natación' },
-            { label: 'Gimnasio', value: 'Gimnasio' },
-            { label: 'Caminata', value: 'Caminata' },
-            { label: 'Ciclismo', value: 'Ciclismo' },
-            { label: 'Otro', value: 'Otro' },
-          ],
+          options: activities,
         },
       ],
     },

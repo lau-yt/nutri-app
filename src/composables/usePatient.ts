@@ -6,7 +6,11 @@ import {
   patchPatientSoft,
   getPatientPlansById,
 } from '@/modules/patients/patient.service';
-import type { Patient, PatientPayload } from '@/modules/patients/patient.types';
+import type {
+  Patient,
+  PatientPayload,
+  TipoActividad,
+} from '@/modules/patients/patient.types';
 import { useAuthStore } from '@/stores/auth.store';
 import { type PatientFormValues } from '@/schemas/patientFormSchema';
 
@@ -17,6 +21,7 @@ function mapFormToNewPatient(
   vals: PatientFormValues,
   nutritionistId: string
 ): PatientPayload {
+  console.log('mapFormToNewPatient - vals ACTIVITY:', vals.activities);
   return {
     nutritionist_id: nutritionistId,
     name: vals.name.trim(),
@@ -39,25 +44,14 @@ function mapFormToNewPatient(
     intolerancias: vals.intolerances?.trim() ? vals.intolerances.trim() : null,
     notes: vals.notes?.trim() ? vals.notes.trim() : null,
     activities:
-      vals.activities && vals.activities.length > 0
-        ? vals.activities
-            .filter(
-              (activity) =>
-                activity.id &&
-                activity.frecuencia_semanal !== null &&
-                activity.frecuencia_semanal !== undefined
-            )
-            .map((activity) => ({
-              activityType: activity.activity_nombre,
-              activityFrequencyWeekly: activity.frecuencia_semanal,
-            }))
-        : undefined,
+      vals.activities && vals.activities.length > 0 ? vals.activities : null,
   };
 }
 
 export const usePatient = () => {
   const createPatient = async (patientData: PatientFormValues) => {
     const newPatientData = mapFormToNewPatient(patientData, idNutricionista);
+    console.log('createPatient - newPatientData:', newPatientData);
     return await addPatient(newPatientData);
   };
 

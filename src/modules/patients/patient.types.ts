@@ -68,5 +68,10 @@ export interface PatientPayload {
   notes?: string | null;
 
   // Relaciones opcionales
-  activities?: PatientActivityPayload[];
+  activities?: PatientActivityPayload[] | null;
+}
+
+export interface TipoActividad {
+  id: string;
+  nombre: string;
 }

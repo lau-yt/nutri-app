@@ -30,3 +30,6 @@ export const activityPatientId = (idPatient: string) =>
 
 export const getPlansByPatientId = (idPatient: string) =>
   api.get(`/rest/v1/patient_plans_with_file?patient_id=eq.${idPatient}`);
+
+export const getActivitiesByPatient = () =>
+  api.get(`/rest/v1/activities?select=*`);
