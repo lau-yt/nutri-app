@@ -1,6 +1,6 @@
 
-import { addPatient, getPatients } from '@/modules/patients/patient.service';
-import type { NewPatient, Patient } from '@/modules/patients/patient.types';
+import { addPatient, getPatients, patchPatientSoft } from '@/modules/patients/patient.service';
+import type { Patient } from '@/modules/patients/patient.types';
 import { useAuthStore } from '@/stores/auth.store';
 import { type PatientFormValues } from "@/schemas/patientFormSchema";
 
@@ -37,6 +37,10 @@ export const usePatient = () => {
     return await addPatient(newPatientData);
   };
 
+  const removePatient = async (patientId: string) => {
+    return await patchPatientSoft(patientId);
+  }
+
   const listPatients = async () => {
     const patients = await getPatients(idNutricionista);
     return patients as Patient[];
@@ -45,6 +49,7 @@ export const usePatient = () => {
   return {
     createPatient,
     listPatients,
+    removePatient
   };
 }
 

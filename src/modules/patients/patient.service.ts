@@ -1,4 +1,4 @@
-import { fetchPatients, createPatient, fetchPatientById } from './patient.api';
+import { fetchPatients, createPatient, fetchPatientById, deletePatient } from './patient.api';
 import type { Patient } from './patient.types';
 
 export const getPatients = async (idNutricionista: string) => {
@@ -9,6 +9,16 @@ export const getPatients = async (idNutricionista: string) => {
 export const addPatient = async (patientData: Patient) => {
   const { data } = await createPatient(patientData);
 };
+
+export const patchPatientSoft = async (patientId: string) => {
+  try {
+    const { data } = await deletePatient(patientId);
+    return data[0];
+  } catch (error) {
+    console.log(`error: ${error}`);
+    return false
+  }
+}
 
 export const getPatientById = async (idPatient: string) => {
   const { data } = await fetchPatientById(idPatient);
