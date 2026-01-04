@@ -66,6 +66,7 @@ function mapFormToNewPatient(
 export const usePatient = () => {
   const createPatient = async (patientData: PatientFormValues) => {
     const newPatientData = mapFormToNewPatient(patientData, idNutricionista);
+    console.log('createPatient - newPatientData:', newPatientData);
     return await addPatient(newPatientData);
   };
 
