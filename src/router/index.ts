@@ -54,6 +54,9 @@ const router = createRouter({
       name: 'mis-pacientes-detalle',
       component: () => import('@/views/patients/PatientDetailView.vue'),
       beforeEnter: authGuard,
+      meta: {
+        wide: true, //Con esto se aplica el estilo wide al layout
+      },
     },
   ],
 });

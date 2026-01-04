@@ -1,7 +1,9 @@
 import api from "../../api/axiosClient";
 
 export const fetchPatients = (idNutricionista: string) =>
-  api.get(`/rest/v1/patients?nutritionist_id=eq.${idNutricionista}&select=*`);
+  api.get(
+    `/rest/v1/patients?nutritionist_id=eq.${idNutricionista}&active=eq.${true}&select=*`
+  );
 
 export const createPatient = (patientData: any) =>
   api.post("/rest/v1/patients", patientData);
@@ -19,3 +21,8 @@ export const deletePatient = (patientId: string) =>
 
 export const fetchPatientById = (idPatient: string) =>
   api.get(`/rest/v1/patients?id=eq.${idPatient}&select=*`);
+
+export const activityPatientId = (idPatient: string) =>
+  api.get(
+    `/rest/v1/patient_activity_with_name?patient_id=eq.${idPatient}&select=*`
+  );

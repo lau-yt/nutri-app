@@ -1,8 +1,13 @@
-
-import { addPatient, getPatients, patchPatientSoft } from '@/modules/patients/patient.service';
+import {
+  addPatient,
+  getPatients,
+  getPatientById,
+  getPatientActivityById,
+  patchPatientSoft,
+} from '@/modules/patients/patient.service';
 import type { Patient } from '@/modules/patients/patient.types';
 import { useAuthStore } from '@/stores/auth.store';
-import { type PatientFormValues } from "@/schemas/patientFormSchema";
+import { type PatientFormValues } from '@/schemas/patientFormSchema';
 
 const authStore = useAuthStore();
 const idNutricionista = authStore.nutritionistId || '';
@@ -10,7 +15,7 @@ const idNutricionista = authStore.nutritionistId || '';
 function mapFormToNewPatient(
   vals: PatientFormValues,
   nutritionistId: string
-): NewPatient {
+): Patient {
   return {
     nutritionist_id: nutritionistId,
     nombre: vals.name.trim(),
@@ -20,7 +25,7 @@ function mapFormToNewPatient(
     dni: vals.dni.trim(),
     fecha_nacimiento: vals.birthdate
       ? vals.birthdate.toISOString().slice(0, 10)
-      : "",
+      : '',
     obra_social: vals.insurance.trim(),
     ocupacion: vals.occupation.trim(),
     altura: vals.heightM ?? 0,
@@ -30,7 +35,6 @@ function mapFormToNewPatient(
   };
 }
 
-
 export const usePatient = () => {
   const createPatient = async (patientData: PatientFormValues) => {
     const newPatientData = mapFormToNewPatient(patientData, idNutricionista);
@@ -39,17 +43,26 @@ export const usePatient = () => {
 
   const removePatient = async (patientId: string) => {
     return await patchPatientSoft(patientId);
-  }
+  };
 
   const listPatients = async () => {
     const patients = await getPatients(idNutricionista);
     return patients as Patient[];
-  }
+  };
+
+  const detailPatient = async (idPatient: string) => {
+    const patient = await getPatientById(idPatient);
+    const activities = await getPatientActivityById(idPatient);
+    if (patient && patient.length > 0) {
+      patient[0].activities = activities;
+    }
+    return patient;
+  };
 
   return {
     createPatient,
     listPatients,
-    removePatient
+    removePatient,
+    detailPatient,
   };
-}
-
+};

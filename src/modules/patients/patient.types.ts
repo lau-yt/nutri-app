@@ -7,6 +7,13 @@ export interface ListPatient {
   genero?: string;
 }
 
+export interface Activity {
+  id: string;
+  patient_id: string;
+  activity_nombre: string;
+  frecuencia_semanal: number;
+}
+
 export interface Plan {
   id: string;
   plan_id: string;
@@ -17,6 +24,7 @@ export interface Plan {
 }
 
 export interface Patient {
+  id?: string;
   nutritionist_id: string;
   nombre: string;
   apellido: string;
@@ -30,5 +38,6 @@ export interface Patient {
   intolerancias: string;
   preferencias_alimentarias: string;
   notas: string;
-  plans: Plan[];
+  plans?: Plan[];
+  activities?: Activity[];
 }
