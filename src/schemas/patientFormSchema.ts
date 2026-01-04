@@ -133,11 +133,11 @@ export const patientFormSchema: FormSchema<PatientFormValues> = {
           required: true,
           colSpan: 6,
           options: [
-            { label: "Femenino", value: "Femenino" },
-            { label: "Masculino", value: "Masculino" },
-            { label: "No binario", value: "No binario" },
-            { label: "Transgénero", value: "Transgénero" },
-            { label: "Prefiere no decir", value: "Prefiere no decir" },
+            { label: "Femenino", value: "F" },
+            { label: "Masculino", value: "M" },
+            { label: "No binario", value: "Nb" },
+            { label: "Transgénero", value: "T" },
+            { label: "Prefiere no decir", value: "NA" },
           ],
         },
         {
@@ -230,7 +230,7 @@ export const patientFormSchema: FormSchema<PatientFormValues> = {
         },
         {
           name: "heightM",
-          label: "Altura (m)",
+          label: "Altura (cm)",
           type: "number",
           placeholder: "Ej: 1.78",
           required: true,
