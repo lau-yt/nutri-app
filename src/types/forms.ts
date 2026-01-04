@@ -13,11 +13,17 @@ export type FieldType =
 // Representa una opción en un campo de selección
 export type SelectOption = { label: string; value: string | number | boolean };
 
-// Representa un campo de formulario genérico
+// Representa un campo de formulario genérico para tipos "simples"
+// (el resto de tipos más complejos se modelan con tipos específicos)
 export type BaseField<TValues extends Record<string, any>> = {
   name: keyof TValues & string;
   label: string;
-  type: FieldType;
+  // Importante: EXCLUIMOS los tipos que tienen configuración propia
+  // para que TypeScript pueda discriminar correctamente la unión Field
+  type: Exclude<
+    FieldType,
+    'select' | 'date' | 'file' | 'activity-list' | 'number'
+  >;
 
   placeholder?: string;
   required?: boolean;
@@ -40,23 +46,25 @@ export type SelectField<Tvalues extends Record<string, any>> =
   };
 
 // Campo especИfico para campos numéricos
-export type NumberField<TValues extends Record<string, any>> = BaseField<TValues> & {
-    type: "number";
+export type NumberField<TValues extends Record<string, any>> =
+  BaseField<TValues> & {
+    type: 'number';
     min?: number;
     max?: number;
     step?: number;
-};
+  };
 
 // Campo especИfico para lista de actividades
-export type ActivityListField<TValues extends Record<string, any>> = BaseField<TValues> & {
-    type: "activity-list";
+export type ActivityListField<TValues extends Record<string, any>> =
+  BaseField<TValues> & {
+    type: 'activity-list';
     options: SelectOption[];
     addLabel?: string;
     typePlaceholder?: string;
     frequencyPlaceholder?: string;
     minFrequency?: number;
     maxFrequency?: number;
-};
+  };
 
 // Campo específico para campos de fecha
 export type DateField<TValues extends Record<string, any>> =
