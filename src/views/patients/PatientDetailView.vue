@@ -2,7 +2,6 @@
 import CardPatient from '@/components/detail/CardPatient.vue';
 
 import { computed, ref } from 'vue';
-import type { Patient } from '@/modules/patients/patient.types';
 import { usePatient } from '@/composables/usePatient';
 import { useRoute, useRouter } from 'vue-router';
 import { onMounted } from 'vue';
@@ -14,14 +13,18 @@ import { createPlanWithFiles } from '@/modules/plans/plan.service';
 import { useAuthStore } from '@/stores/auth.store';
 import { useToast } from 'primevue/usetoast';
 import ProgressSpinner from 'primevue/progressspinner';
+import { usePatientStore } from '@/stores/patient.store';
 
 const toast = useToast();
 
 const route = useRoute();
 const router = useRouter();
 const { detailPatient } = usePatient();
+const patientStore = usePatientStore();
 
-const patient = ref<Patient | null>(null);
+// Me traigo el paciente actual del store
+const patient = computed(() => patientStore.currentPatient);
+// ID del paciente desde la ruta. Podria obtenerse el id del paciente desde el store
 const patientId = route.params.id as string;
 
 // cosas para el modal
@@ -31,10 +34,13 @@ const lastSaved = ref<PlanFormValues | null>(null);
 const nutritionistId = computed(() => authStore.nutritionistId);
 const uploadProgress = ref<number | null>(null);
 const isSavingPlan = ref(false);
+const isLoadingPatient = ref(false);
 
 onMounted(async () => {
-  const result = await detailPatient(patientId);
-  patient.value = Array.isArray(result) ? result[0] : result;
+  isLoadingPatient.value = true;
+  patientStore.clearCurrentPatient();
+  await detailPatient(patientId);
+  isLoadingPatient.value = false;
 });
 
 async function onSaved(vals: PlanFormValues) {
@@ -59,9 +65,7 @@ async function onSaved(vals: PlanFormValues) {
       detail: 'El plan ha sido creado exitosamente.',
       life: 5000,
     });
-    // refrescar la vista del paciente para ver el nuevo plan sin recargar la página
     const updated = await detailPatient(patientId);
-    patient.value = Array.isArray(updated) ? updated[0] : updated;
   } catch (error) {
     console.error('Error creando plan:', error);
   } finally {
@@ -75,13 +79,14 @@ async function onSaved(vals: PlanFormValues) {
     <div
       class="patient-page"
       :class="{ 'patient-page--disabled': isSavingPlan }"
+      v-if="patient"
     >
       <CardPatient :patient="patient && { ...patient, plans: undefined }" />
       <GestionPlanes :plans="patient?.plans" @new-plan="open = true" />
       <NewPlanModal v-model="open" @saved="onSaved" />
     </div>
 
-    <div v-if="isSavingPlan" class="loading-overlay">
+    <div v-if="isSavingPlan || isLoadingPatient" class="loading-overlay">
       <ProgressSpinner />
     </div>
   </div>
