@@ -34,7 +34,9 @@ const plansSortedByDate = computed(() => {
 });
 
 const visiblePlans = computed(() => {
-  return activeTab.value === 'date' ? plansSortedByDate.value : normalizedPlans.value;
+  return activeTab.value === 'date'
+    ? plansSortedByDate.value
+    : normalizedPlans.value;
 });
 
 function getPlanDate(plan: PlanItem) {
@@ -43,18 +45,16 @@ function getPlanDate(plan: PlanItem) {
 
 function getPlanFileUrl(plan: PlanItem) {
   if (!plan.file_url) return '';
-  
-  getPlanFileSignedUrl(env.supabaseStorageBucket, "/"+plan.file_url, 60)
+
+  getPlanFileSignedUrl(env.supabaseStorageBucket, '/' + plan.file_url, 60)
     .then((signedUrl) => {
       if (signedUrl) {
         window.open(signedUrl, '_blank', 'noopener');
       }
     })
-    .catch(() => {
-      // Handle error if needed
+    .catch((error: any) => {
+      console.error('Error obteniendo la URL del archivo del plan', error);
     });
-
-
 }
 
 function onNewPlan() {
@@ -93,7 +93,7 @@ function onOpenAttachment(plan: PlanItem) {
         </div>
       </div>
 
-      <Button label="Nuevo plan" icon="pi pi-plus" class="new-plan" @click="onNewPlan" />
+      <Button label="Nuevo plan" icon="pi pi-plus" @click="onNewPlan" />
     </div>
 
     <div v-if="visiblePlans.length === 0" class="empty">
@@ -170,17 +170,6 @@ function onOpenAttachment(plan: PlanItem) {
   background: #e6f0ff;
   color: #1d4ed8;
   font-weight: 600;
-}
-
-:deep(.p-button.new-plan) {
-  background: #6d28d9;
-  border-color: #6d28d9;
-  border-radius: 10px;
-}
-
-:deep(.p-button.new-plan:hover) {
-  background: #5b21b6;
-  border-color: #5b21b6;
 }
 
 .plans-list {

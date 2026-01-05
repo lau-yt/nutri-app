@@ -13,7 +13,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div v-if="patient" class="patient-detail">
+  <div class="patient-detail" v-if="patient">
     <!-- Título principal -->
     <h2 class="patient-title">{{ patient.apellido }} {{ patient.nombre }}</h2>
 
@@ -32,7 +32,7 @@ const props = defineProps<{
             label="Editar paciente"
             @click="
               router.push({
-                path: '/mis-pacientes/' + patient.id + '/editar',
+                name: 'en-construccion',
               })
             "
           />
