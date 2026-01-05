@@ -4,6 +4,7 @@ import Button from 'primevue/button';
 import { formatDate } from '@/helpers/dateFormat';
 import { env } from '@/config/env';
 import type { Plan } from '@/modules/patients/patient.types';
+import { getPlanFileSignedUrl } from '@/modules/plans/plan.service';
 
 type PlanItem = Plan & {
   plan_created_at?: string;
@@ -42,7 +43,18 @@ function getPlanDate(plan: PlanItem) {
 
 function getPlanFileUrl(plan: PlanItem) {
   if (!plan.file_url) return '';
-  return `${env.urldb}/storage/v1/object/public/${plan.file_url}`;
+  
+  getPlanFileSignedUrl(env.supabaseStorageBucket, "/"+plan.file_url, 60)
+    .then((signedUrl) => {
+      if (signedUrl) {
+        window.open(signedUrl, '_blank', 'noopener');
+      }
+    })
+    .catch(() => {
+      // Handle error if needed
+    });
+
+
 }
 
 function onNewPlan() {

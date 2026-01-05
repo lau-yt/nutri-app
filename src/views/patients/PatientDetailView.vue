@@ -30,7 +30,6 @@ const uploadProgress = ref<number | null>(null);
 
 onMounted(async () => {
   const result = await detailPatient(patientId);
-  console.log('PatientDetailView - patient loaded:', result);
   patient.value = Array.isArray(result) ? result[0] : result;
 });
 
@@ -50,7 +49,6 @@ async function onSaved(vals: PlanFormValues) {
       },
     });
 
-    console.log('Plan creado con archivos:', result);
   } catch (error) {
     console.error('Error creando plan:', error);
   } finally {
@@ -65,9 +63,6 @@ async function onSaved(vals: PlanFormValues) {
 <template>
   <div class="patient-page">
     <CardPatient :patient="patient && { ...patient, plans: undefined }" />
-    <p>
-      {{ patient?.plans }}
-    </p>
     <GestionPlanes :plans="patient?.plans" @new-plan="open = true" />
   </div>
 

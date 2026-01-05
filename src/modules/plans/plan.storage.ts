@@ -23,7 +23,6 @@ export async function uploadPlanFile({
   supabaseClient = supabase as SupabaseClient,
   onProgress = () => {},
 }: UploadPlanFileParams): Promise<UploadPlanFileResult> {
-  console.log({ EDGE_FUNCTION_URL });
   if (!file) throw new Error('No file provided');
   if (!planId) throw new Error('planId is required');
   if (!supabaseClient) throw new Error('supabase client is required');

@@ -60,7 +60,6 @@ async function onSaved(vals: PlanFormValues) {
       },
     });
 
-    console.log('Plan creado con archivos:', result);
   } catch (error) {
     console.error('Error creando plan:', error);
   } finally {

@@ -1,4 +1,4 @@
-import { createPlan, type PlanPayload } from './plan.api';
+import { createPlan, getSignedUrl ,type PlanPayload } from './plan.api';
 import {
   uploadPlanFile,
   type UploadPlanFileResult,
@@ -41,3 +41,14 @@ export const createPlanWithFiles = async (
 
   return { plan, uploads };
 };
+
+//use getSignedUrl
+export const getPlanFileSignedUrl = async (bucket: string, path: string, expires: number) => {
+  const result = await getSignedUrl(bucket, path, expires);  
+
+  if(!result || !result.data || !result.data.signed_url) {
+    return null;
+  }
+
+  return result.data.signed_url;
+}
