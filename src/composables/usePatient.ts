@@ -8,10 +8,12 @@ import {
 } from '@/modules/patients/patient.service';
 import type { Patient, PatientPayload } from '@/modules/patients/patient.types';
 import { useAuthStore } from '@/stores/auth.store';
+import { usePatientStore } from '@/stores/patient.store';
 import { type PatientFormValues } from '@/schemas/patientFormSchema';
 
 const authStore = useAuthStore();
 const idNutricionista = authStore.nutritionistId || '';
+const patientStore = usePatientStore();
 
 function mapFormToNewPatient(
   vals: PatientFormValues,
@@ -78,6 +80,7 @@ export const usePatient = () => {
     return patients as Patient[];
   };
 
+  // Obtiene detalle completo del paciente, incluyendo actividades y planes
   const detailPatient = async (idPatient: string) => {
     const patient = await getPatientById(idPatient);
     const activities = await getPatientActivityById(idPatient);
@@ -85,6 +88,9 @@ export const usePatient = () => {
     if (patient && patient.length > 0) {
       patient[0].activities = activities;
       patient[0].plans = plans || [];
+      patientStore.setCurrentPatient(patient[0] as Patient);
+    } else {
+      patientStore.clearCurrentPatient();
     }
     return patient;
   };

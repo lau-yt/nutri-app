@@ -33,7 +33,7 @@ const actions: TableAction<ListPatient>[] = [
     label: 'Editar',
     icon: 'pi pi-pencil',
     command: (data: ListPatient) => {
-      alert('Funcionalidad de edición en desarrollo.');
+      router.push({ name: 'en-construccion' });
     },
   },
   {
