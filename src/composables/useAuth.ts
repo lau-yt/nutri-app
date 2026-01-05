@@ -19,11 +19,17 @@ export function useAuth() {
     loading.value = true;
     error.value = null;
 
+    const redirectTo =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}/login`
+        : undefined;
+
     const { data, error: authError } = await supabase.auth.signUp({
       email,
       password,
       options: {
         data: profile,
+        emailRedirectTo: redirectTo,
       },
     });
 
