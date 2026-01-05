@@ -32,7 +32,7 @@ const props = defineProps<{
             label="Editar paciente"
             @click="
               router.push({
-                path: '/mis-pacientes/' + patient.id + '/editar',
+                name: 'en-construccion',
               })
             "
           />

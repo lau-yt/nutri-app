@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomeView from '@/views/HomeView.vue';
+import EnConstruccionView from '@/views/EnConstruccionView.vue';
+import Error500View from '@/views/Error500View.vue';
 import { authGuard } from '@/router/middleware/auth.guard';
 import { usePatientStore } from '@/stores/patient.store';
 
@@ -58,6 +60,17 @@ const router = createRouter({
       meta: {
         wide: true, //Con esto se aplica el estilo wide al layout
       },
+    },
+    {
+      path: '/en-construccion',
+      name: 'en-construccion',
+      component: EnConstruccionView,
+      beforeEnter: authGuard,
+    },
+    {
+      path: '/error/500',
+      name: 'error-500',
+      component: Error500View,
     },
   ],
 });

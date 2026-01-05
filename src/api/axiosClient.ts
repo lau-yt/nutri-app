@@ -42,6 +42,10 @@ api.interceptors.response.use(
         router.push({ name: 'login' });
       }
     }
+
+    if (error.response?.status >= 500) {
+      router.push({ name: 'error-500' });
+    }
     return Promise.reject(error);
   }
 );
