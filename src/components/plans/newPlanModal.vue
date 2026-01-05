@@ -1,3 +1,51 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import Dialog from 'primevue/dialog';
+import Button from 'primevue/button';
+
+import FormRenderer from '@/components/form/FormRenderer.vue';
+import { useForm } from '@/composables/useForm';
+
+import {
+  planFormSchema,
+  planFormInitialValues,
+  type PlanFormValues,
+} from '@/schemas/planFormSchema';
+
+const props = defineProps<{ modelValue: boolean }>();
+
+const emit = defineEmits<{
+  (e: 'update:modelValue', value: boolean): void;
+  (e: 'saved', payload: PlanFormValues): void;
+}>();
+
+const visibleProxy = computed({
+  get: () => props.modelValue,
+  set: (v) => emit('update:modelValue', v),
+});
+
+const { values, errors, isSubmitting, handleSubmit } = useForm<PlanFormValues>({
+  schema: planFormSchema,
+  initialValues: planFormInitialValues,
+});
+
+function onFileSelect(payload: { name: string; files: File[] }) {
+  values[payload.name] = payload.files as any;
+}
+
+function close() {
+  visibleProxy.value = false;
+  Object.assign(values, planFormInitialValues);
+}
+
+function onSubmit() {
+  handleSubmit(async (vals) => {
+    emit('saved', vals);
+    close();
+  });
+}
+</script>
+
 <template>
   <Dialog
     v-model:visible="visibleProxy"
@@ -7,13 +55,13 @@
     :style="{ width: 'min(720px, 92vw)' }"
   >
     <FormRenderer
-        :schema="planFormSchema"
-        :values="values"
-        :errors="errors"
-        :isSubmitting="isSubmitting"
-        :showActions="false"
-        @file-select="onFileSelect"
-        @submit="onSubmit"
+      :schema="planFormSchema"
+      :values="values"
+      :errors="errors"
+      :isSubmitting="isSubmitting"
+      :showActions="false"
+      @file-select="onFileSelect"
+      @submit="onSubmit"
     />
 
     <!-- Footer real del Dialog -->
@@ -38,54 +86,6 @@
     </template>
   </Dialog>
 </template>
-
-<script setup lang="ts">
-import { computed } from "vue";
-import Dialog from "primevue/dialog";
-import Button from "primevue/button";
-
-import FormRenderer from "@/components/form/FormRenderer.vue";
-import { useForm } from "@/composables/useForm";
-
-import {
-  planFormSchema,
-  planFormInitialValues,
-  type PlanFormValues,
-} from "@/schemas/planFormSchema"; // (si es plural en tu proyecto: planFormSchemas)
-
-const props = defineProps<{ modelValue: boolean }>();
-
-const emit = defineEmits<{
-  (e: "update:modelValue", value: boolean): void;
-  (e: "saved", payload: PlanFormValues): void;
-}>();
-
-const visibleProxy = computed({
-  get: () => props.modelValue,
-  set: (v) => emit("update:modelValue", v),
-});
-
-const { values, errors, isSubmitting, handleSubmit } = useForm<PlanFormValues>({
-  schema: planFormSchema,
-  initialValues: planFormInitialValues,
-});
-
-function onFileSelect(payload: { name: string; files: File[] }) {
-  values[payload.name] = payload.files as any;
-}
-
-function close() {
-  visibleProxy.value = false;
-  Object.assign(values, planFormInitialValues);
-}
-
-function onSubmit() {
-  handleSubmit(async (vals) => {
-    emit("saved", vals);
-    close();
-  });
-}
-</script>
 
 <style scoped>
 /* En vez de pelear con width en CSS, lo pusimos inline en :style, pero igual ajustamos lo demás */
