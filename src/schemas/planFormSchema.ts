@@ -28,7 +28,7 @@ export const planFormSchema: FormSchema<PlanFormValues> = {
           name: "files",
           label: "Subir archivo/s",
           type: "file",
-          multiple: true,
+          multiple: false,
           accept: "application/pdf,image/*",
           colSpan: 12,
         },
