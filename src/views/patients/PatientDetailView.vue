@@ -12,6 +12,10 @@ import GestionPlanes from '@/components/plans/GestionPlanes.vue';
 import type { PlanFormValues } from '@/schemas/planFormSchema';
 import { createPlanWithFiles } from '@/modules/plans/plan.service';
 import { useAuthStore } from '@/stores/auth.store';
+import { useToast } from 'primevue/usetoast';
+import ProgressSpinner from 'primevue/progressspinner';
+
+const toast = useToast();
 
 const route = useRoute();
 const router = useRouter();
@@ -26,7 +30,7 @@ const open = ref(false);
 const lastSaved = ref<PlanFormValues | null>(null);
 const nutritionistId = computed(() => authStore.nutritionistId);
 const uploadProgress = ref<number | null>(null);
-
+const isSavingPlan = ref(false);
 
 onMounted(async () => {
   const result = await detailPatient(patientId);
@@ -39,6 +43,7 @@ async function onSaved(vals: PlanFormValues) {
   const files = (vals as any).files as File[] | undefined;
 
   try {
+    isSavingPlan.value = true;
     const result = await createPlanWithFiles({
       objetivo: vals.goals,
       patient_id: patientId ?? undefined,
@@ -48,27 +53,44 @@ async function onSaved(vals: PlanFormValues) {
         uploadProgress.value = p;
       },
     });
-
+    toast.add({
+      severity: 'success',
+      summary: 'Plan creado',
+      detail: 'El plan ha sido creado exitosamente.',
+      life: 5000,
+    });
+    // refrescar la vista del paciente para ver el nuevo plan sin recargar la página
+    const updated = await detailPatient(patientId);
+    patient.value = Array.isArray(updated) ? updated[0] : updated;
   } catch (error) {
     console.error('Error creando plan:', error);
   } finally {
+    isSavingPlan.value = false;
     uploadProgress.value = null;
   }
 }
-
-
-
-
 </script>
 <template>
-  <div class="patient-page">
-    <CardPatient :patient="patient && { ...patient, plans: undefined }" />
-    <GestionPlanes :plans="patient?.plans" @new-plan="open = true" />
-  </div>
+  <div class="patient-page-wrapper">
+    <div
+      class="patient-page"
+      :class="{ 'patient-page--disabled': isSavingPlan }"
+    >
+      <CardPatient :patient="patient && { ...patient, plans: undefined }" />
+      <GestionPlanes :plans="patient?.plans" @new-plan="open = true" />
+      <NewPlanModal v-model="open" @saved="onSaved" />
+    </div>
 
-  <NewPlanModal v-model="open" @saved="onSaved" />
+    <div v-if="isSavingPlan" class="loading-overlay">
+      <ProgressSpinner />
+    </div>
+  </div>
 </template>
 <style scoped>
+.patient-page-wrapper {
+  position: relative;
+}
+
 .patient-page {
   width: 100%;
   display: flex;
@@ -77,7 +99,19 @@ async function onSaved(vals: PlanFormValues) {
   align-items: center;
 }
 
+.patient-page--disabled {
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.5;
+}
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
 </style>
-
-
-
